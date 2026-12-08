@@ -541,6 +541,10 @@ test "emit Script table and enum in dictionary order" {
       // Dictionary order, not the length-first order of `String::compare`.
       "#derive(Debug, Eq)\npub(all) enum Script {\n  Common // Common\n  Han // Han\n  Hangul // Hangul\n  Latin // Latin\n  OldItalic // Old_Italic\n  Unknown // Unknown\n}",
       "#deprecated(\"Use `Debug::to_repr` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Debug::{to_repr}\n",
+      "#deprecated(\"Use `==` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Eq::{equal}\n",
+      "#deprecated(\"Use `!=` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Eq::{not_equal}\n",
+      "#deprecated(\"Use `Show::to_string` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Show::{to_string}\n",
+      "#deprecated(\"Use `Show::output` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Show::{output}\n",
       "      OldItalic => \"OldItalic\"\n", "/// Convert a Script ordinal, below 6, to the enum value.\n",
       "fn ordinal_to_script(ordinal : Int) -> Script = \"%identity\"\n", "  ordinal_to_script(@script.lookup_script(c))\n",
     ] {

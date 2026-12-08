@@ -193,10 +193,24 @@ pub(all) enum Script {
 pub extend Script with Debug::{to_repr}
 
 ///|
-pub extend Script with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Script with Eq::{equal}
 
 ///|
-pub extend Script with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Script with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Script with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Script with Show::{output}
 
 ///|
 pub impl Show for Script with fn output(self, logger) {
