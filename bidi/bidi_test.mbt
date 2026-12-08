@@ -273,7 +273,7 @@ test "process: force RTL" {
 /// Resolved classes of a paragraph, as text.
 fn resolved(text : String, direction : @bidi.Direction) -> String {
   let classes = @bidi.process(text, direction~).resolved_classes
-  classes.map(bc => bc.to_string()).join(" ")
+  classes.map(bc => Show::to_string(bc)).join(" ")
 }
 
 ///|

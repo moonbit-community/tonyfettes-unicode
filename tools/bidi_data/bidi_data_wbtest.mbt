@@ -19,7 +19,10 @@ test "bidi class trie and high ranges" {
        "  0x800000,\n  0x1C00029,\n  0x1C00040,\n]", "fn lookup_bidi_entry(c : Char) -> Int",
       "fn has_mirroring_glyph(c : Char) -> Bool", "fn lookup_bracket_tag(c : Char) -> Int",
       // 0x28 = ON (13) | mirrored (32) | open (64) = 109; 0x29 = 13 | 32 | 128 = 173.
-       "  109,\n  173,\n", "pub extend BidiClass with Eq::{not_equal, equal}", "pub extend BidiClass with Show::{to_string, output}",
+       "  109,\n  173,\n", "#deprecated(\"Use `==` instead\", skip_current_package=true)\n#doc(hidden)\npub extend BidiClass with Eq::{equal}",
+      "#deprecated(\"Use `!=` instead\", skip_current_package=true)\n#doc(hidden)\npub extend BidiClass with Eq::{not_equal}",
+      "#deprecated(\"Use `Show::to_string` instead\", skip_current_package=true)\n#doc(hidden)\npub extend BidiClass with Show::{to_string}",
+      "#deprecated(\"Use `Show::output` instead\", skip_current_package=true)\n#doc(hidden)\npub extend BidiClass with Show::{output}",
     ] {
     guard source.contains(expected) else {
       fail("Generated source is missing: \{expected}")
@@ -48,7 +51,9 @@ test "mirror and bracket emitters" {
   inspect(brackets.contains("let paired_brackets"), content="true")
   inspect(brackets.contains("pub fn paired_bracket"), content="true")
   inspect(
-    brackets.contains("pub extend BracketType with Eq::{not_equal, equal}"),
+    brackets.contains(
+      "#deprecated(\"Use `==` instead\", skip_current_package=true)\n#doc(hidden)\npub extend BracketType with Eq::{equal}",
+    ),
     content="true",
   )
 }

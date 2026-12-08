@@ -501,6 +501,10 @@ test "emit Joining_Group table and enum in dictionary order" {
       // Dictionary order, not the length-first order of `String::compare`.
       "#derive(Debug, Eq)\npub(all) enum JoiningGroup {\n  Beh // Beh\n  Hah // Hah\n  Heh // Heh\n  NoJoiningGroup // No_Joining_Group\n  TehMarbuta // Teh_Marbuta\n  TehMarbutaGoal // Teh_Marbuta_Goal\n}",
       "#deprecated(\"Use `Debug::to_repr` instead\", skip_current_package=true)\n#doc(hidden)\npub extend JoiningGroup with Debug::{to_repr}\n",
+      "#deprecated(\"Use `==` instead\", skip_current_package=true)\n#doc(hidden)\npub extend JoiningGroup with Eq::{equal}\n",
+      "#deprecated(\"Use `!=` instead\", skip_current_package=true)\n#doc(hidden)\npub extend JoiningGroup with Eq::{not_equal}\n",
+      "#deprecated(\"Use `Show::to_string` instead\", skip_current_package=true)\n#doc(hidden)\npub extend JoiningGroup with Show::{to_string}\n",
+      "#deprecated(\"Use `Show::output` instead\", skip_current_package=true)\n#doc(hidden)\npub extend JoiningGroup with Show::{output}\n",
       "      TehMarbutaGoal => \"TehMarbutaGoal\"\n", "/// Convert a JoiningGroup ordinal, below 6, to the enum value.\n",
       "fn ordinal_to_joining_group(ordinal : Int) -> JoiningGroup = \"%identity\"\n",
       "  ordinal_to_joining_group(@joining_group.lookup_joining_group(c))\n",
@@ -568,6 +572,10 @@ test "emit Line_Break table and enum" {
     expected in [
       "#derive(Debug, Eq)\npub(all) enum LineBreak {\n  AI // Ambiguous (Alphabetic or Ideographic)\n",
       "  ZWJ // Zero Width Joiner\n}", "#deprecated(\"Use `Debug::to_repr` instead\", skip_current_package=true)\n#doc(hidden)\npub extend LineBreak with Debug::{to_repr}\n",
+      "#deprecated(\"Use `==` instead\", skip_current_package=true)\n#doc(hidden)\npub extend LineBreak with Eq::{equal}\n",
+      "#deprecated(\"Use `!=` instead\", skip_current_package=true)\n#doc(hidden)\npub extend LineBreak with Eq::{not_equal}\n",
+      "#deprecated(\"Use `Show::to_string` instead\", skip_current_package=true)\n#doc(hidden)\npub extend LineBreak with Show::{to_string}\n",
+      "#deprecated(\"Use `Show::output` instead\", skip_current_package=true)\n#doc(hidden)\npub extend LineBreak with Show::{output}\n",
       "/// Convert a LineBreak ordinal, below 49, to the enum value.\n", "  ordinal_to_line_break(@line_break.lookup_line_break(c))\n",
     ] {
     guard api.contains(expected) else {

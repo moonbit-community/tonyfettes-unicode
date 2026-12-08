@@ -33,10 +33,6 @@ pub(all) enum IdnaStatus {
   DisallowedSTD3Valid
   DisallowedSTD3Mapped
 }
-pub fn IdnaStatus::equal(Self, Self) -> Bool
-pub fn IdnaStatus::not_equal(Self, Self) -> Bool
-pub fn IdnaStatus::output(Self, &Logger) -> Unit
-pub fn IdnaStatus::to_string(Self) -> String
 pub impl Show for IdnaStatus
 
 // Type aliases

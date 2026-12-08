@@ -151,6 +151,11 @@ test "enum converts ordinals with identity" {
   for
     expected in [
       "/// Kinds\n#derive(Debug, Eq)\npub(all) enum Kind {\n  Open // opening\n",
+      "#deprecated(\"Use `Debug::to_repr` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Kind with Debug::{to_repr}\n",
+      "#deprecated(\"Use `==` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Kind with Eq::{equal}\n",
+      "#deprecated(\"Use `!=` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Kind with Eq::{not_equal}\n",
+      "#deprecated(\"Use `Show::to_string` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Kind with Show::{to_string}\n",
+      "#deprecated(\"Use `Show::output` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Kind with Show::{output}\n",
       "      Close => \"Close\"\n", "/// Convert a Kind ordinal, below 3, to the enum value.\n",
       "fn kind_from_ordinal(ordinal : Int) -> Kind = \"%identity\"\n",
     ] {

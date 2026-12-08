@@ -37,10 +37,24 @@ pub(all) enum BidiClass {
 pub extend BidiClass with Debug::{to_repr}
 
 ///|
-pub extend BidiClass with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend BidiClass with Eq::{equal}
 
 ///|
-pub extend BidiClass with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend BidiClass with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend BidiClass with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend BidiClass with Show::{output}
 
 ///|
 pub impl Show for BidiClass with fn output(self, logger) {

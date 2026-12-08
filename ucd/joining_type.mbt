@@ -18,10 +18,24 @@ pub(all) enum JoiningType {
 pub extend JoiningType with Debug::{to_repr}
 
 ///|
-pub extend JoiningType with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningType with Eq::{equal}
 
 ///|
-pub extend JoiningType with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningType with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningType with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningType with Show::{output}
 
 ///|
 pub impl Show for JoiningType with fn output(self, logger) {

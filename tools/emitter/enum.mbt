@@ -42,10 +42,24 @@ pub fn Emitter::write_enum(
       $|pub extend \{type_name} with Debug::{to_repr}
       $|
       $|///|
-      $|pub extend \{type_name} with Eq::{not_equal, equal}
+      $|#deprecated("Use `==` instead", skip_current_package=true)
+      $|#doc(hidden)
+      $|pub extend \{type_name} with Eq::{equal}
       $|
       $|///|
-      $|pub extend \{type_name} with Show::{to_string, output}
+      $|#deprecated("Use `!=` instead", skip_current_package=true)
+      $|#doc(hidden)
+      $|pub extend \{type_name} with Eq::{not_equal}
+      $|
+      $|///|
+      $|#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+      $|#doc(hidden)
+      $|pub extend \{type_name} with Show::{to_string}
+      $|
+      $|///|
+      $|#deprecated("Use `Show::output` instead", skip_current_package=true)
+      $|#doc(hidden)
+      $|pub extend \{type_name} with Show::{output}
       $|
       $|///|
       $|pub impl Show for \{type_name} with fn output(self, logger) {

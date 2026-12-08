@@ -98,10 +98,19 @@ pub struct ParsedText {
 }
 
 ///|
+#deprecated("Use `Debug::to_repr` instead", skip_current_package=true)
+#doc(hidden)
 pub extend ParsedText with Debug::{to_repr}
 
 ///|
-pub extend ParsedText with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend ParsedText with Eq::{equal}
+
+///|
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend ParsedText with Eq::{not_equal}
 
 ///|
 fn hex_value(character : Char) -> Int32? {

@@ -9,6 +9,8 @@ pub(all) enum BreakOpportunity {
 }
 
 ///|
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
 pub extend BreakOpportunity with Eq::{equal}
 
 ///|

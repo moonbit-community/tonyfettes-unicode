@@ -17,10 +17,24 @@ pub(all) enum EastAsianWidth {
 pub extend EastAsianWidth with Debug::{to_repr}
 
 ///|
-pub extend EastAsianWidth with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend EastAsianWidth with Eq::{equal}
 
 ///|
-pub extend EastAsianWidth with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend EastAsianWidth with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend EastAsianWidth with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend EastAsianWidth with Show::{output}
 
 ///|
 pub impl Show for EastAsianWidth with fn output(self, logger) {

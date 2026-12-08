@@ -132,10 +132,24 @@ pub(all) enum JoiningGroup {
 pub extend JoiningGroup with Debug::{to_repr}
 
 ///|
-pub extend JoiningGroup with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningGroup with Eq::{equal}
 
 ///|
-pub extend JoiningGroup with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningGroup with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningGroup with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend JoiningGroup with Show::{output}
 
 ///|
 pub impl Show for JoiningGroup with fn output(self, logger) {

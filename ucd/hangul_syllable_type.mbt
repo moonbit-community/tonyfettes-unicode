@@ -18,10 +18,24 @@ pub(all) enum HangulSyllableType {
 pub extend HangulSyllableType with Debug::{to_repr}
 
 ///|
-pub extend HangulSyllableType with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend HangulSyllableType with Eq::{equal}
 
 ///|
-pub extend HangulSyllableType with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend HangulSyllableType with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend HangulSyllableType with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend HangulSyllableType with Show::{output}
 
 ///|
 pub impl Show for HangulSyllableType with fn output(self, logger) {

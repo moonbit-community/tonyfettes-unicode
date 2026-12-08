@@ -14,10 +14,24 @@ pub(all) enum Direction {
 }
 
 ///|
-pub extend Direction with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Direction with Eq::{equal}
 
 ///|
-pub extend Direction with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Direction with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Direction with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend Direction with Show::{output}
 
 ///|
 pub impl Show for Direction with fn output(self, logger) {
