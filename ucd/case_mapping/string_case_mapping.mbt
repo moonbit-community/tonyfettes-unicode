@@ -81,23 +81,23 @@ fn write_supp_cp(
 #cfg(target="native")
 #warnings("-alert_experimental")
 fn skip_ascii_units(s : String, start : Int32, end : Int32) -> Int32 {
-  let below = @v128.i16x8_splat((0x7F).to_uint16())
+  let below = @simd.i16x8_splat((0x7F).to_uint16())
   let mut offset = start
   while end - offset >= 16 {
     // SAFETY: sixteen units remain before `end <= s.length()`.
-    let excess = @v128.v128_or_(
-      @v128.i16x8_sub_sat_u(@v128.v128_load_i16x8(s, offset), below),
-      @v128.i16x8_sub_sat_u(@v128.v128_load_i16x8(s, offset + 8), below),
+    let excess = @simd.v128_or_(
+      @simd.i16x8_sub_sat_u(@simd.v128_load_i16x8(s, offset), below),
+      @simd.i16x8_sub_sat_u(@simd.v128_load_i16x8(s, offset + 8), below),
     )
-    if @v128.v128_any_true(excess) {
+    if @simd.v128_any_true(excess) {
       break
     }
     offset += 16
   }
   while end - offset >= 8 {
     // SAFETY: eight units remain before `end <= s.length()`.
-    let excess = @v128.i16x8_sub_sat_u(@v128.v128_load_i16x8(s, offset), below)
-    if @v128.v128_any_true(excess) {
+    let excess = @simd.i16x8_sub_sat_u(@simd.v128_load_i16x8(s, offset), below)
+    if @simd.v128_any_true(excess) {
       break
     }
     offset += 8
@@ -112,12 +112,12 @@ fn skip_ascii_units(s : String, start : Int32, end : Int32) -> Int32 {
 #cfg(target="wasm")
 #warnings("-alert_experimental")
 fn skip_ascii_units(s : String, start : Int32, end : Int32) -> Int32 {
-  let limit = @v128.i16x8_splat((0x80).to_uint16())
+  let limit = @simd.i16x8_splat((0x80).to_uint16())
   let mut offset = start
   while end - offset >= 8 {
     // SAFETY: eight units remain before `end <= s.length()`.
-    let block = @v128.v128_load_i16x8(s, offset)
-    if @v128.v128_any_true(@v128.i16x8_ge_u(block, limit)) {
+    let block = @simd.v128_load_i16x8(s, offset)
+    if @simd.v128_any_true(@simd.i16x8_ge_u(block, limit)) {
       break
     }
     offset += 8
@@ -154,16 +154,16 @@ fn skip_ascii_units(s : String, start : Int32, end : Int32) -> Int32 {
 #cfg(any(target="native", target="wasm"))
 #warnings("-alert_experimental")
 fn skip_clean_upper_ascii(s : String, start : Int32, end : Int32) -> Int32 {
-  let below = @v128.i16x8_splat((0x7F).to_uint16())
-  let lo_a = @v128.i16x8_splat((97).to_uint16())
-  let span = @v128.i16x8_splat((26).to_uint16())
+  let below = @simd.i16x8_splat((0x7F).to_uint16())
+  let lo_a = @simd.i16x8_splat((97).to_uint16())
+  let span = @simd.i16x8_splat((26).to_uint16())
   let mut offset = start
   while end - offset >= 8 {
     // SAFETY: eight units remain before `end <= s.length()`.
-    let block = @v128.v128_load_i16x8(s, offset)
-    let non_ascii = @v128.i16x8_sub_sat_u(block, below)
-    let is_lower = @v128.i16x8_lt_u(@v128.i16x8_sub(block, lo_a), span)
-    if @v128.v128_any_true(@v128.v128_or_(non_ascii, is_lower)) {
+    let block = @simd.v128_load_i16x8(s, offset)
+    let non_ascii = @simd.i16x8_sub_sat_u(block, below)
+    let is_lower = @simd.i16x8_lt_u(@simd.i16x8_sub(block, lo_a), span)
+    if @simd.v128_any_true(@simd.v128_or_(non_ascii, is_lower)) {
       break
     }
     offset += 8
@@ -214,16 +214,16 @@ fn skip_clean_upper_ascii(s : String, start : Int32, end : Int32) -> Int32 {
 #cfg(any(target="native", target="wasm"))
 #warnings("-alert_experimental")
 fn skip_clean_lower_ascii(s : String, start : Int32, end : Int32) -> Int32 {
-  let below = @v128.i16x8_splat((0x7F).to_uint16())
-  let hi_a = @v128.i16x8_splat((65).to_uint16())
-  let span = @v128.i16x8_splat((26).to_uint16())
+  let below = @simd.i16x8_splat((0x7F).to_uint16())
+  let hi_a = @simd.i16x8_splat((65).to_uint16())
+  let span = @simd.i16x8_splat((26).to_uint16())
   let mut offset = start
   while end - offset >= 8 {
     // SAFETY: eight units remain before `end <= s.length()`.
-    let block = @v128.v128_load_i16x8(s, offset)
-    let non_ascii = @v128.i16x8_sub_sat_u(block, below)
-    let is_upper = @v128.i16x8_lt_u(@v128.i16x8_sub(block, hi_a), span)
-    if @v128.v128_any_true(@v128.v128_or_(non_ascii, is_upper)) {
+    let block = @simd.v128_load_i16x8(s, offset)
+    let non_ascii = @simd.i16x8_sub_sat_u(block, below)
+    let is_upper = @simd.i16x8_lt_u(@simd.i16x8_sub(block, hi_a), span)
+    if @simd.v128_any_true(@simd.v128_or_(non_ascii, is_upper)) {
       break
     }
     offset += 8

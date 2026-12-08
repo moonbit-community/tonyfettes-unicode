@@ -92,8 +92,16 @@ async fn Generator::run_moon(
   self : Generator,
   arguments : Array[String],
 ) -> Unit {
-  let status = @shell.Cmd("moon", arguments, cwd=self.root).status()
-  guard status == 0 else { fail("moon \{arguments.join(" ")} failed") }
+  let result = @process.run(
+    "moon",
+    arguments,
+    cwd=self.root,
+    stdout=Inherit,
+    stderr=Inherit,
+  )
+  guard result.exit_code == 0 else {
+    fail("moon \{arguments.join(" ")} failed")
+  }
 }
 
 ///|

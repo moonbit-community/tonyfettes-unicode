@@ -152,12 +152,12 @@ fn skip_left_to_right_blocks(
   start : Int32,
   length : Int32,
 ) -> Int32 {
-  let limit = @v128.i16x8_splat(LeftToRightLimit.to_uint16())
+  let limit = @simd.i16x8_splat(LeftToRightLimit.to_uint16())
   let mut offset = start
   while offset + 8 <= length {
     // SAFETY: offset is nonnegative and offset + 8 <= length is checked above.
-    let block = @v128.v128_load_i16x8(text, offset)
-    if @v128.v128_any_true(@v128.i16x8_ge_u(block, limit)) {
+    let block = @simd.v128_load_i16x8(text, offset)
+    if @simd.v128_any_true(@simd.i16x8_ge_u(block, limit)) {
       break
     }
     offset += 8
