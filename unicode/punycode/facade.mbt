@@ -6,7 +6,14 @@ pub(all) suberror PunycodeError {
 }
 
 ///|
-pub extend PunycodeError with Show::{to_string, output}
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend PunycodeError with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend PunycodeError with Show::{output}
 
 ///|
 pub impl Show for PunycodeError with fn output(self, logger) {

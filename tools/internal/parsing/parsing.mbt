@@ -6,10 +6,19 @@ pub(all) struct CodePointRange {
 }
 
 ///|
+#deprecated("Use `Debug::to_repr` instead", skip_current_package=true)
+#doc(hidden)
 pub extend CodePointRange with Debug::{to_repr}
 
 ///|
-pub extend CodePointRange with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend CodePointRange with Eq::{equal}
+
+///|
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend CodePointRange with Eq::{not_equal}
 
 ///|
 pub fn strip_comment(line : StringView) -> StringView {

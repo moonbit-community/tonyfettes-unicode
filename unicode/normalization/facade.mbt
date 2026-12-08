@@ -11,10 +11,24 @@ pub(all) enum NormalizationForm {
 }
 
 ///|
-pub extend NormalizationForm with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend NormalizationForm with Eq::{equal}
 
 ///|
-pub extend NormalizationForm with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend NormalizationForm with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend NormalizationForm with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend NormalizationForm with Show::{output}
 
 ///|
 pub impl Show for NormalizationForm with fn output(self, logger) {

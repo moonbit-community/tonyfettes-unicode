@@ -25,7 +25,6 @@ pub(all) enum BreakOpportunity {
   Allowed
   Mandatory
 }
-pub fn BreakOpportunity::equal(Self, Self) -> Bool
 
 type Graphemes
 pub fn Graphemes::iter(Self) -> Iter[StringView]

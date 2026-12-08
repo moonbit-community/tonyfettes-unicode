@@ -18,10 +18,24 @@ pub(all) enum GeneralCategoryGroup {
 pub extend GeneralCategoryGroup with Debug::{to_repr}
 
 ///|
-pub extend GeneralCategoryGroup with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategoryGroup with Eq::{equal}
 
 ///|
-pub extend GeneralCategoryGroup with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategoryGroup with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategoryGroup with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategoryGroup with Show::{output}
 
 ///|
 pub impl Show for GeneralCategoryGroup with fn output(self, logger) {
@@ -86,10 +100,24 @@ pub(all) enum GeneralCategory {
 pub extend GeneralCategory with Debug::{to_repr}
 
 ///|
-pub extend GeneralCategory with Eq::{not_equal, equal}
+#deprecated("Use `==` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategory with Eq::{equal}
 
 ///|
-pub extend GeneralCategory with Show::{to_string, output}
+#deprecated("Use `!=` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategory with Eq::{not_equal}
+
+///|
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategory with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend GeneralCategory with Show::{output}
 
 ///|
 pub impl Show for GeneralCategory with fn output(self, logger) {

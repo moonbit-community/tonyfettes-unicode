@@ -80,10 +80,6 @@ pub(all) enum EastAsianWidth {
   Na
   W
 }
-pub fn EastAsianWidth::equal(Self, Self) -> Bool
-pub fn EastAsianWidth::not_equal(Self, Self) -> Bool
-pub fn EastAsianWidth::output(Self, &Logger) -> Unit
-pub fn EastAsianWidth::to_string(Self) -> String
 pub impl Show for EastAsianWidth
 
 #derive(Eq, @debug.Debug)
@@ -119,11 +115,7 @@ pub(all) enum GeneralCategory {
   Co
   Cn
 }
-pub fn GeneralCategory::equal(Self, Self) -> Bool
 pub fn GeneralCategory::group(Self) -> GeneralCategoryGroup
-pub fn GeneralCategory::not_equal(Self, Self) -> Bool
-pub fn GeneralCategory::output(Self, &Logger) -> Unit
-pub fn GeneralCategory::to_string(Self) -> String
 pub impl Show for GeneralCategory
 
 #derive(Eq, @debug.Debug)
@@ -136,10 +128,6 @@ pub(all) enum GeneralCategoryGroup {
   S
   C
 }
-pub fn GeneralCategoryGroup::equal(Self, Self) -> Bool
-pub fn GeneralCategoryGroup::not_equal(Self, Self) -> Bool
-pub fn GeneralCategoryGroup::output(Self, &Logger) -> Unit
-pub fn GeneralCategoryGroup::to_string(Self) -> String
 pub impl Show for GeneralCategoryGroup
 
 #derive(Eq, @debug.Debug)
@@ -151,10 +139,6 @@ pub(all) enum HangulSyllableType {
   LVSyllable
   LVTSyllable
 }
-pub fn HangulSyllableType::equal(Self, Self) -> Bool
-pub fn HangulSyllableType::not_equal(Self, Self) -> Bool
-pub fn HangulSyllableType::output(Self, &Logger) -> Unit
-pub fn HangulSyllableType::to_string(Self) -> String
 pub impl Show for HangulSyllableType
 
 #derive(Eq, @debug.Debug)
@@ -276,10 +260,6 @@ pub(all) enum JoiningGroup {
   Zain
   Zhain
 }
-pub fn JoiningGroup::equal(Self, Self) -> Bool
-pub fn JoiningGroup::not_equal(Self, Self) -> Bool
-pub fn JoiningGroup::output(Self, &Logger) -> Unit
-pub fn JoiningGroup::to_string(Self) -> String
 pub impl Show for JoiningGroup
 
 #derive(Eq, @debug.Debug)
@@ -291,10 +271,6 @@ pub(all) enum JoiningType {
   RightJoining
   Transparent
 }
-pub fn JoiningType::equal(Self, Self) -> Bool
-pub fn JoiningType::not_equal(Self, Self) -> Bool
-pub fn JoiningType::output(Self, &Logger) -> Unit
-pub fn JoiningType::to_string(Self) -> String
 pub impl Show for JoiningType
 
 #derive(Eq, @debug.Debug)
@@ -349,10 +325,6 @@ pub(all) enum LineBreak {
   ZW
   ZWJ
 }
-pub fn LineBreak::equal(Self, Self) -> Bool
-pub fn LineBreak::not_equal(Self, Self) -> Bool
-pub fn LineBreak::output(Self, &Logger) -> Unit
-pub fn LineBreak::to_string(Self) -> String
 pub impl Show for LineBreak
 
 #derive(Eq, @debug.Debug)

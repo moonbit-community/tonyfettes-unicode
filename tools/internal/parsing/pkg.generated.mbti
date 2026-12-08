@@ -30,9 +30,6 @@ pub(all) struct CodePointRange {
   start : Int32
   end : Int32
 }
-pub fn CodePointRange::equal(Self, Self) -> Bool
-pub fn CodePointRange::not_equal(Self, Self) -> Bool
-pub fn CodePointRange::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

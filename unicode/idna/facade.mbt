@@ -15,13 +15,19 @@ pub(all) suberror IdnaError {
 }
 
 ///|
-pub extend IdnaError with Show::{to_string, output}
+#deprecated("Use `Show::to_string` instead", skip_current_package=true)
+#doc(hidden)
+pub extend IdnaError with Show::{to_string}
+
+///|
+#deprecated("Use `Show::output` instead", skip_current_package=true)
+#doc(hidden)
+pub extend IdnaError with Show::{output}
 
 ///|
 pub impl Show for IdnaError with fn output(self, logger) {
   match self {
-    PunycodeError(error) =>
-      logger.write_string("PunycodeError(\{error.to_string()})")
+    PunycodeError(error) => logger.write_string("PunycodeError(\{error})")
     DisallowedCodePoint(cp~) =>
       logger.write_string("DisallowedCodePoint(cp=\{cp.to_string()})")
     InvalidLabel(label) =>
