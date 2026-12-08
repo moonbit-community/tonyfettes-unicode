@@ -1,13 +1,17 @@
 import {
   "moonbit-community/unicode-normalization" @normalization,
-  "moonbitlang/core/v128",
+  "moonbitlang/core/simd",
 }
 
 import {
   "moonbit-community/unicode-casefold" @casefold,
 } for "test"
 
-// Only the native and Wasm backends reach the `moonbitlang/core/v128` import,
+// Only the native and Wasm backends reach the `moonbitlang/core/simd` import,
 // so the other backends would report it as unused.
 
 warnings = "-unused_package"
+
+options(
+  "allow-experimental-packages": true,
+)

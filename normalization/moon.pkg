@@ -2,7 +2,7 @@ import {
   "moonbit-community/unicode-data/ccc",
   "moonbit-community/unicode-data/composition",
   "moonbit-community/unicode-data/decomposition",
-  "moonbitlang/core/v128",
+  "moonbitlang/core/simd",
 }
 
 import {
@@ -17,8 +17,12 @@ import {
   "moonbitlang/core/debug",
 } for "wbtest"
 
-// Only the native and Wasm backends reach the `moonbitlang/core/v128` import,
+// Only the native and Wasm backends reach the `moonbitlang/core/simd` import,
 // so the other backends would report it as unused. The decomposition lookups
 // that unicode-data marks as internal are meant for this module.
 
 warnings = "-unused_package-alert_internal"
+
+options(
+  "allow-experimental-packages": true,
+)

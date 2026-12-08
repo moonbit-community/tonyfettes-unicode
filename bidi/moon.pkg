@@ -1,7 +1,7 @@
 import {
   "moonbit-community/unicode-bidi/internal/bidi" @bidi_data,
   "moonbitlang/core/cmp",
-  "moonbitlang/core/v128",
+  "moonbitlang/core/simd",
 }
 
 import {
@@ -10,7 +10,11 @@ import {
   "moonbitlang/core/bench",
 } for "test"
 
-// Only the native and Wasm backends reach the `moonbitlang/core/v128` import,
+// Only the native and Wasm backends reach the `moonbitlang/core/simd` import,
 // so the other backends would report it as unused.
 
 warnings = "-unused_package"
+
+options(
+  "allow-experimental-packages": true,
+)
