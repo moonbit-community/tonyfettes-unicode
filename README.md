@@ -18,9 +18,9 @@ segmentation. The generated tables target Unicode 18.0.0.
 - Unicode Bidirectional Algorithm support from UAX #9
 - Default line breaking opportunities from UAX #14
 - Extended grapheme cluster, word, and sentence segmentation from UAX #29
-- General_Category, East_Asian_Width, Line_Break, Joining_Type, Joining_Group,
-  and Hangul_Syllable_Type lookup, binary property predicates (White_Space,
-  Alphabetic, Lowercase, Uppercase, XID_Start, XID_Continue,
+- General_Category, East_Asian_Width, Script, Line_Break, Joining_Type,
+  Joining_Group, and Hangul_Syllable_Type lookup, binary property predicates
+  (White_Space, Alphabetic, Lowercase, Uppercase, XID_Start, XID_Continue,
   Default_Ignorable_Code_Point, Grapheme_Extend, Regional_Indicator,
   Prepended_Concatenation_Mark, Emoji_Presentation, Emoji_Modifier,
   Emoji_Modifier_Base, Extended_Pictographic), emoji variation sequences, and simple/full case mapping
@@ -240,6 +240,7 @@ Root package for Unicode Character Database helpers.
 | `GeneralCategory::group() -> GeneralCategoryGroup` | Return the one-letter category group. |
 | `is_punctuation(Char) -> Bool` | Test whether the character is punctuation (General_Category group P), using a compact table independent of the General_Category trie. |
 | `east_asian_width(Char) -> EastAsianWidth` | Return the UAX #11 East_Asian_Width value: `A`, `F`, `H`, `N`, `Na`, or `W`. |
+| `script(Char) -> Script` | Return the UAX #24 Script value, such as `Latin`, `Han`, `Hangul`, `Common`, or `Unknown`. This is Script, not Script_Extensions. |
 | `is_white_space(Char) -> Bool` | Test the Unicode White_Space property. |
 | `is_alphabetic(Char) -> Bool` | Test the Unicode Alphabetic property. |
 | `is_lowercase(Char) -> Bool` | Test the Unicode Lowercase property (broader than General_Category Ll). |

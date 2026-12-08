@@ -44,6 +44,10 @@ pub fn emit_normalization_scan(UnicodeData, String) -> String raise
 
 pub fn emit_punctuation(UnicodeData) -> String raise
 
+pub fn emit_script(String) -> String raise
+
+pub fn emit_script_enum(String) -> String raise
+
 pub fn emit_xid(String) -> String raise
 
 pub fn parse_composition_exclusions(String) -> Array[Int32] raise

@@ -685,3 +685,64 @@ test "uppercase and lowercase: strings" {
   inspect(@ucd.lowercase("ΟΔΥΣΣΕΥΣ"), content="οδυσσευς")
   inspect(@ucd.uppercase("Hello"[1:]), content="ELLO")
 }
+
+///|
+test "script: writing systems" {
+  inspect(@ucd.script('A'), content="Latin")
+  inspect(@ucd.script('\u{0391}'), content="Greek") // GREEK CAPITAL LETTER ALPHA
+  inspect(@ucd.script('\u{0410}'), content="Cyrillic") // CYRILLIC CAPITAL LETTER A
+  inspect(@ucd.script('\u{05D0}'), content="Hebrew") // HEBREW LETTER ALEF
+  inspect(@ucd.script('\u{0627}'), content="Arabic") // ARABIC LETTER ALEF
+  inspect(@ucd.script('\u{0905}'), content="Devanagari") // DEVANAGARI LETTER A
+  inspect(@ucd.script('\u{4E00}'), content="Han") // CJK UNIFIED IDEOGRAPH-4E00
+  inspect(@ucd.script('\u{3042}'), content="Hiragana") // HIRAGANA LETTER A
+  inspect(@ucd.script('\u{30A2}'), content="Katakana") // KATAKANA LETTER A
+  inspect(@ucd.script('\u{AC00}'), content="Hangul") // HANGUL SYLLABLE GA
+  inspect(@ucd.script('\u{10400}'), content="Deseret") // DESERET CAPITAL LETTER LONG I
+  inspect(@ucd.script('\u{1E900}'), content="Adlam") // ADLAM CAPITAL ALIF
+}
+
+///|
+test "script: Common and Inherited" {
+  // Characters shared by many scripts are Common, even when they look like
+  // letters of one of them.
+  inspect(@ucd.script('0'), content="Common") // DIGIT ZERO
+  inspect(@ucd.script(' '), content="Common") // SPACE
+  inspect(@ucd.script('\u{1F600}'), content="Common") // GRINNING FACE
+  inspect(@ucd.script('\u{1D400}'), content="Common") // MATHEMATICAL BOLD CAPITAL A
+  // Combining marks that take the script of the character before them.
+  inspect(@ucd.script('\u{0301}'), content="Inherited") // COMBINING ACUTE ACCENT
+  inspect(@ucd.script('\u{FE0F}'), content="Inherited") // VARIATION SELECTOR-16
+  inspect(@ucd.script('\u{E0100}'), content="Inherited") // VARIATION SELECTOR-17
+}
+
+///|
+test "script: Script is not Script_Extensions" {
+  // U+30FC is Common although its Script_Extensions cover Hiragana and
+  // Katakana; U+3005 is Han although its Script_Extensions also cover the
+  // Japanese scripts.
+  inspect(@ucd.script('\u{30FC}'), content="Common") // KATAKANA-HIRAGANA PROLONGED SOUND MARK
+  inspect(@ucd.script('\u{3005}'), content="Han") // IDEOGRAPHIC ITERATION MARK
+  inspect(@ucd.script('\u{3007}'), content="Han") // IDEOGRAPHIC NUMBER ZERO
+}
+
+///|
+test "script: unassigned code points are Unknown" {
+  inspect(@ucd.script('\u{0378}'), content="Unknown") // reserved
+  inspect(@ucd.script('\u{2FE0}'), content="Unknown") // reserved
+  inspect(@ucd.script('\u{10FFFF}'), content="Unknown") // noncharacter
+}
+
+///|
+test "script: Hangul is broader than Hangul_Syllable_Type" {
+  // The compatibility jamo and the halfwidth forms are Hangul too, although
+  // Hangul_Syllable_Type does not classify them.
+  for c in ['\u{1100}', '\u{3131}', '\u{AC00}', '\u{FFA1}', '\u{11A8}'] {
+    inspect(@ucd.script(c), content="Hangul")
+  }
+  inspect(@ucd.hangul_syllable_type('\u{3131}'), content="NotApplicable")
+  // A Hangul syllable also has a wide East_Asian_Width, which is how the
+  // CommonMark CJK-friendly rule combines the two properties.
+  inspect(@ucd.script('\u{AC00}') == Hangul, content="true")
+  inspect(@ucd.east_asian_width('\u{AC00}') == W, content="true")
+}

@@ -599,3 +599,53 @@ test "punctuation and mark tables come from General_Category" {
   assert_true(marks.contains("cp >= 0x300 && cp <= 0x301"))
   assert_true(!marks.contains("mark_bmp_index"))
 }
+
+///|
+test "emit Script table and enum in dictionary order" {
+  let input =
+    #|# @missing: 0000..10FFFF; Unknown
+    #|0041..005A ; Latin
+    #|0300..036F ; Inherited
+    #|AC00 ; Hangul
+    #|
+  let source = emit_script(input)
+  for
+    expected in [
+      "/// Script lookup data\n/// Generated from Scripts.txt\n", "let script_bmp_leaf : Bytes = [",
+      "/// Returns ordinal value (0-3) corresponding to Script enum\n", "pub fn lookup_script(c : Char) -> Int {",
+    ] {
+    guard source.contains(expected) else {
+      fail("Generated source is missing: \{expected}")
+    }
+  }
+  let api = emit_script_enum(input)
+  for
+    expected in [
+      // Dictionary order, and the default Unknown is a value of the enum.
+      "#derive(Debug, Eq)\npub(all) enum Script {\n  Hangul // Hangul\n  Inherited // Inherited\n  Latin // Latin\n  Unknown // Unknown\n}",
+      "#deprecated(\"Use `Debug::to_repr` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Debug::{to_repr}\n",
+      "      Latin => \"Latin\"\n", "/// Convert a Script ordinal, below 4, to the enum value.\n",
+      "fn ordinal_to_script(ordinal : Int) -> Script = \"%identity\"\n", "pub fn script(c : Char) -> Script {\n  ordinal_to_script(@script.lookup_script(c))\n}",
+    ] {
+    guard api.contains(expected) else {
+      fail("Generated source is missing: \{expected}")
+    }
+  }
+  // Values differing only in their underscores would share a constructor.
+  try
+    emit_script(
+      (
+        #|0041 ; Foo_Bar
+        #|0042 ; FooBar
+      ),
+    )
+  catch {
+    error =>
+      inspect(
+        error.to_string().contains("share the constructor FooBar"),
+        content="true",
+      )
+  } noraise {
+    _ => fail("expected Script values sharing a constructor to be rejected")
+  }
+}

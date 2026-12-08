@@ -14,6 +14,7 @@ import {
   "moonbit-community/unicode-data/prepended_concatenation_mark",
   "moonbit-community/unicode-data/punctuation",
   "moonbit-community/unicode-data/regional_indicator",
+  "moonbit-community/unicode-data/script",
   "moonbit-community/unicode-data/uppercase",
   "moonbit-community/unicode-data/white_space",
   "moonbit-community/unicode-data/xid",

@@ -16,6 +16,8 @@ test "legacy UCD package surface" {
   inspect(punctuation_predicate(','), content="true")
   let width : @unicode.EastAsianWidth = @unicode.east_asian_width('\u{4E2D}')
   inspect(width, content="W")
+  let script : @unicode.Script = @unicode.script('\u{AC00}')
+  inspect(script, content="Hangul")
 }
 
 ///|
