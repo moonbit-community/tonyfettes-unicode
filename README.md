@@ -18,8 +18,8 @@ segmentation. The generated tables target Unicode 18.0.0.
 - Unicode Bidirectional Algorithm support from UAX #9
 - Default line breaking opportunities from UAX #14
 - Extended grapheme cluster, word, and sentence segmentation from UAX #29
-- General_Category, East_Asian_Width, Line_Break, Joining_Type, Joining_Group,
-  and Hangul_Syllable_Type lookup, binary property predicates (White_Space,
+- General_Category, Script, East_Asian_Width, Line_Break, Joining_Type,
+  Joining_Group, and Hangul_Syllable_Type lookup, binary property predicates (White_Space,
   Alphabetic, Lowercase, Uppercase, XID_Start, XID_Continue,
   Default_Ignorable_Code_Point, Grapheme_Extend, Regional_Indicator,
   Prepended_Concatenation_Mark, Emoji_Presentation, Emoji_Modifier,
@@ -221,6 +221,7 @@ let has_vs = @ucd.has_emoji_variation_sequence('\u{2764}') // true: U+FE0F selec
 let group = @ucd.joining_group('\u{062A}') // Beh
 let break_class = @ucd.line_break('\u{4E2D}') // ID
 let hangul = @ucd.hangul_syllable_type('\u{AC00}') // LVSyllable
+let script = @ucd.script('\u{AC00}') // Hangul
 
 let simple = @ucd.to_simple_uppercase('a') // 'A'
 let full = @ucd.to_uppercase('\u{00DF}') // "SS"
@@ -259,6 +260,7 @@ Root package for Unicode Character Database helpers.
 | `hangul_syllable_type(Char) -> HangulSyllableType` | Return the Hangul_Syllable_Type value: `NotApplicable`, `LeadingJamo`, `VowelJamo`, `TrailingJamo`, `LVSyllable`, or `LVTSyllable`. |
 | `is_extended_pictographic(Char) -> Bool` | Test Extended_Pictographic, including reserved potential emoji. |
 | `line_break(Char) -> LineBreak` | Return the UAX #14 Line_Break class, such as `AL`, `ID`, or `OP`, as the Unicode Character Database assigns it. Rule LB1 is not applied here; use `unicode-segmentation` for the default line breaking algorithm. |
+| `script(Char) -> Script` | Return the UAX #24 Script value from `Scripts.txt`, such as `Latin`, `Han`, `Hangul`, `Common`, `Inherited`, or `Unknown` (not `Script_Extensions`). |
 | `to_simple_uppercase(Char) -> Char` | Simple uppercase mapping. |
 | `to_simple_lowercase(Char) -> Char` | Simple lowercase mapping. |
 | `to_simple_titlecase(Char) -> Char` | Simple titlecase mapping. |

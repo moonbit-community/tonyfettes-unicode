@@ -52,6 +52,8 @@ pub fn line_break(Char) -> LineBreak
 
 pub fn lowercase(StringView) -> String
 
+pub fn script(Char) -> Script
+
 pub fn to_lowercase(Char) -> String
 
 pub fn to_simple_lowercase(Char) -> Char
@@ -352,6 +354,193 @@ pub fn LineBreak::not_equal(Self, Self) -> Bool
 pub fn LineBreak::output(Self, &Logger) -> Unit
 pub fn LineBreak::to_string(Self) -> String
 pub impl Show for LineBreak
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Script {
+  Adlam
+  Ahom
+  AnatolianHieroglyphs
+  Arabic
+  Armenian
+  Avestan
+  Balinese
+  Bamum
+  BassaVah
+  Batak
+  Bengali
+  BeriaErfe
+  Bhaiksuki
+  Bopomofo
+  Brahmi
+  Braille
+  Buginese
+  Buhid
+  CanadianAboriginal
+  Carian
+  CaucasianAlbanian
+  Chakma
+  Cham
+  Cherokee
+  Chorasmian
+  Common
+  Coptic
+  Cuneiform
+  Cypriot
+  CyproMinoan
+  Cyrillic
+  Deseret
+  Devanagari
+  DivesAkuru
+  Dogra
+  Duployan
+  EgyptianHieroglyphs
+  Elbasan
+  Elymaic
+  Ethiopic
+  Garay
+  Georgian
+  Glagolitic
+  Gothic
+  Grantha
+  Greek
+  Gujarati
+  GunjalaGondi
+  Gurmukhi
+  GurungKhema
+  Han
+  Hangul
+  HanifiRohingya
+  Hanunoo
+  Hatran
+  Hebrew
+  Hiragana
+  ImperialAramaic
+  Inherited
+  InscriptionalPahlavi
+  InscriptionalParthian
+  Javanese
+  Jurchen
+  Kaithi
+  Kannada
+  Katakana
+  Kawi
+  KayahLi
+  Kharoshthi
+  KhitanSmallScript
+  Khmer
+  Khojki
+  Khudawadi
+  KiratRai
+  Lao
+  Latin
+  Lepcha
+  Limbu
+  LinearA
+  LinearB
+  Lisu
+  Lycian
+  Lydian
+  Mahajani
+  Makasar
+  Malayalam
+  Mandaic
+  Manichaean
+  Marchen
+  MasaramGondi
+  Medefaidrin
+  MeeteiMayek
+  MendeKikakui
+  MeroiticCursive
+  MeroiticHieroglyphs
+  Miao
+  Modi
+  Mongolian
+  Mro
+  Multani
+  Myanmar
+  Nabataean
+  NagMundari
+  Nandinagari
+  NewTaiLue
+  Newa
+  Nko
+  Nushu
+  NyiakengPuachueHmong
+  Ogham
+  OlChiki
+  OlOnal
+  OldHungarian
+  OldItalic
+  OldNorthArabian
+  OldPermic
+  OldPersian
+  OldSogdian
+  OldSouthArabian
+  OldTurkic
+  OldUyghur
+  Oriya
+  Osage
+  Osmanya
+  PahawhHmong
+  Palmyrene
+  PauCinHau
+  PhagsPa
+  Phoenician
+  ProtoCuneiform
+  PsalterPahlavi
+  Rejang
+  Runic
+  Samaritan
+  Saurashtra
+  Seal
+  Sharada
+  Shavian
+  Siddham
+  Sidetic
+  SignWriting
+  Sinhala
+  Sogdian
+  SoraSompeng
+  Soyombo
+  Sundanese
+  Sunuwar
+  SylotiNagri
+  Syriac
+  Tagalog
+  Tagbanwa
+  TaiLe
+  TaiTham
+  TaiViet
+  TaiYo
+  Takri
+  Tamil
+  Tangsa
+  Tangut
+  Telugu
+  Thaana
+  Thai
+  Tibetan
+  Tifinagh
+  Tirhuta
+  Todhri
+  TolongSiki
+  Toto
+  TuluTigalari
+  Ugaritic
+  Unknown
+  Vai
+  Vithkuqi
+  Wancho
+  WarangCiti
+  Yezidi
+  Yi
+  ZanabazarSquare
+}
+pub fn Script::equal(Self, Self) -> Bool
+pub fn Script::not_equal(Self, Self) -> Bool
+pub fn Script::output(Self, &Logger) -> Unit
+pub fn Script::to_string(Self) -> String
+pub impl Show for Script
 
 // Type aliases
 

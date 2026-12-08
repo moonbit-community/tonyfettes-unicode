@@ -60,9 +60,10 @@ moon info           # Regenerate pkg.generated.mbti files
 - **ucd/data/**: Unicode Character Database lookup tables
 - **casefold/case_folding_data.mbt**, **casefold/nfkc_casefold_data.mbt**:
   full default case folding and NFKC_CF mappings
-- **ucd/line_break.mbt**, **ucd/joining_group.mbt**: the `LineBreak` and
-  `JoiningGroup` enums of the root package, generated so that they stay in
-  step with the ordinals in `ucd/line_break/` and `ucd/joining_group/`
+- **ucd/line_break.mbt**, **ucd/joining_group.mbt**, **ucd/script.mbt**: the
+  `LineBreak`, `JoiningGroup`, and `Script` enums of the root package,
+  generated so that they stay in step with the ordinals in `ucd/line_break/`,
+  `ucd/joining_group/`, and `ucd/script/`
 - **idna/internal/idna/**: IDNA mapping table (Joining_Type comes from
   `unicode-data`)
 - **bidi/internal/bidi/**: Bidi mirroring and bracket tables
