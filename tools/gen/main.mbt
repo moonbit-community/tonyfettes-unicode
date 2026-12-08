@@ -213,6 +213,9 @@ async fn generate_ucd(g : Generator) -> Unit {
     @ucd.emit_line_break(g.ucd("LineBreak.txt")),
   )
   g.write("ucd/line_break.mbt", @ucd.emit_line_break_enum())
+  let scripts = g.ucd("Scripts.txt")
+  g.write("ucd/script/script.mbt", @ucd.emit_script(scripts))
+  g.write("ucd/script.mbt", @ucd.emit_script_enum(scripts))
 }
 
 ///|

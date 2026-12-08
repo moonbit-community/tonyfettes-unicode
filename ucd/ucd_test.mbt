@@ -685,3 +685,81 @@ test "uppercase and lowercase: strings" {
   inspect(@ucd.lowercase("ΟΔΥΣΣΕΥΣ"), content="οδυσσευς")
   inspect(@ucd.uppercase("Hello"[1:]), content="ELLO")
 }
+
+///|
+test "script: major writing systems" {
+  inspect(@ucd.script('A'), content="Latin")
+  inspect(@ucd.script('\u{03B1}'), content="Greek") // GREEK SMALL LETTER ALPHA
+  inspect(@ucd.script('\u{0416}'), content="Cyrillic") // CYRILLIC CAPITAL LETTER ZHE
+  inspect(@ucd.script('\u{05D0}'), content="Hebrew") // HEBREW LETTER ALEF
+  inspect(@ucd.script('\u{0628}'), content="Arabic") // ARABIC LETTER BEH
+  inspect(@ucd.script('\u{0915}'), content="Devanagari") // DEVANAGARI LETTER KA
+  inspect(@ucd.script('\u{0E01}'), content="Thai") // THAI CHARACTER KO KAI
+  inspect(@ucd.script('\u{3042}'), content="Hiragana") // HIRAGANA LETTER A
+  inspect(@ucd.script('\u{30A2}'), content="Katakana") // KATAKANA LETTER A
+  inspect(@ucd.script('\u{3105}'), content="Bopomofo") // BOPOMOFO LETTER B
+  inspect(@ucd.script('\u{4E2D}'), content="Han") // CJK UNIFIED IDEOGRAPH-4E2D
+  inspect(@ucd.script('\u{2800}'), content="Braille") // BRAILLE PATTERN BLANK
+}
+
+///|
+test "script: Hangul covers characters outside Hangul_Syllable_Type" {
+  // Conjoining jamo and precomposed syllables
+  inspect(@ucd.script('\u{1100}'), content="Hangul") // HANGUL CHOSEONG KIYEOK
+  inspect(@ucd.script('\u{A960}'), content="Hangul") // HANGUL CHOSEONG TIKEUT-MIEUM
+  inspect(@ucd.script('\u{AC00}'), content="Hangul") // HANGUL SYLLABLE GA
+  inspect(@ucd.script('\u{D7A3}'), content="Hangul") // HANGUL SYLLABLE HIH
+  inspect(@ucd.script('\u{D7B0}'), content="Hangul") // HANGUL JUNGSEONG O-YEO
+  inspect(@ucd.script('\u{D7CB}'), content="Hangul") // HANGUL JONGSEONG NIEUN-RIEUL
+  // Hangul characters for which hangul_syllable_type returns NotApplicable
+  for
+    c in [
+      '\u{302E}', '\u{3131}', '\u{3200}', '\u{3260}', '\u{FFA0}', '\u{FFA1}',
+    ] {
+    assert_eq(@ucd.hangul_syllable_type(c), NotApplicable)
+    assert_eq(@ucd.script(c), Hangul)
+  }
+}
+
+///|
+test "script: Common, Inherited, Unknown, and Script vs Script_Extensions" {
+  inspect(@ucd.script('\u{0000}'), content="Common")
+  inspect(@ucd.script(' '), content="Common")
+  inspect(@ucd.script('0'), content="Common")
+  inspect(@ucd.script('\u{0300}'), content="Inherited") // COMBINING GRAVE ACCENT
+  inspect(@ucd.script('\u{200D}'), content="Inherited") // ZERO WIDTH JOINER
+  // Script (not Script_Extensions): shared marks and punctuation stay Common/Inherited.
+  inspect(@ucd.script('\u{060C}'), content="Common") // ARABIC COMMA
+  inspect(@ucd.script('\u{0640}'), content="Common") // ARABIC TATWEEL
+  inspect(@ucd.script('\u{30FB}'), content="Common") // KATAKANA MIDDLE DOT
+  inspect(@ucd.script('\u{30FC}'), content="Common") // KATAKANA-HIRAGANA PROLONGED SOUND MARK
+  inspect(@ucd.script('\u{3099}'), content="Inherited") // COMBINING KATAKANA-HIRAGANA VOICED SOUND MARK
+  // Unassigned and private-use code points
+  inspect(@ucd.script('\u{0378}'), content="Unknown") // reserved
+  inspect(@ucd.script('\u{D7A4}'), content="Unknown") // reserved after Hangul syllables
+  inspect(@ucd.script('\u{E000}'), content="Unknown") // private use
+}
+
+///|
+test "script: multi-word names, supplementary planes, and planes above the trie" {
+  inspect(@ucd.script('\u{1401}'), content="CanadianAboriginal") // CANADIAN SYLLABICS E
+  inspect(@ucd.script('\u{10300}'), content="OldItalic") // OLD ITALIC LETTER A
+  inspect(@ucd.script('\u{125A8}'), content="ProtoCuneiform") // Unicode 18.0.0
+  inspect(@ucd.script('\u{13000}'), content="EgyptianHieroglyphs") // EGYPTIAN HIEROGLYPH A001
+  inspect(@ucd.script('\u{16EA0}'), content="BeriaErfe") // Unicode 18.0.0
+  inspect(@ucd.script('\u{18E00}'), content="Jurchen") // Unicode 18.0.0
+  inspect(@ucd.script('\u{1F600}'), content="Common") // GRINNING FACE
+  inspect(@ucd.script('\u{20000}'), content="Han") // CJK Extension B
+  inspect(@ucd.script('\u{30000}'), content="Han") // CJK Extension G
+  inspect(@ucd.script('\u{3D000}'), content="Seal") // Unicode 18.0.0, plane 3
+  // Planes 4-16 (high ranges)
+  inspect(@ucd.script('\u{40000}'), content="Unknown") // reserved, plane 4
+  inspect(@ucd.script('\u{E0001}'), content="Common") // LANGUAGE TAG
+  inspect(@ucd.script('\u{E0020}'), content="Common") // TAG SPACE
+  inspect(@ucd.script('\u{E0080}'), content="Unknown") // reserved after tags
+  inspect(@ucd.script('\u{E0100}'), content="Inherited") // VARIATION SELECTOR-17
+  inspect(@ucd.script('\u{E01EF}'), content="Inherited") // VARIATION SELECTOR-256
+  inspect(@ucd.script('\u{E01F0}'), content="Unknown") // reserved after variation selectors
+  inspect(@ucd.script('\u{F0000}'), content="Unknown") // private use, plane 15
+  inspect(@ucd.script('\u{10FFFF}'), content="Unknown") // noncharacter
+}

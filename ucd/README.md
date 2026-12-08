@@ -1,6 +1,6 @@
 # unicode-data
 
-Unicode Character Database lookup, general categories, East Asian width,
+Unicode Character Database lookup, general categories, scripts, East Asian width,
 line break classes, joining types and groups, Hangul syllable types, binary
 properties (White_Space, Alphabetic, Lowercase, Uppercase, XID_Start,
 XID_Continue, Default_Ignorable_Code_Point, Grapheme_Extend,
@@ -42,6 +42,7 @@ tables and exposes lookup functions; the tables themselves remain private.
 | `joining_group` | Joining_Group ordinal |
 | `hangul_syllable_type` | Hangul_Syllable_Type ordinal |
 | `line_break` | Line_Break ordinal |
+| `script` | Script ordinal |
 
 `moonbit-community/unicode-data/data` remains a compatibility package that re-exports
 the old lookup functions with deprecation notices pointing to these packages.

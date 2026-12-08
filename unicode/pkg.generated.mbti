@@ -50,6 +50,8 @@ pub fn line_break(Char) -> @unicode-data.LineBreak
 
 pub fn lowercase(StringView) -> String
 
+pub fn script(Char) -> @unicode-data.Script
+
 pub fn to_lowercase(Char) -> String
 
 pub fn to_simple_lowercase(Char) -> Char
@@ -82,5 +84,7 @@ pub using @unicode-data {type JoiningGroup}
 pub using @unicode-data {type JoiningType}
 
 pub using @unicode-data {type LineBreak}
+
+pub using @unicode-data {type Script}
 
 // Traits

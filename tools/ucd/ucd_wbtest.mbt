@@ -512,6 +512,41 @@ test "emit Joining_Group table and enum in dictionary order" {
 }
 
 ///|
+test "emit Script table and enum in dictionary order" {
+  let input =
+    #|# @missing: 0000..10FFFF; Unknown
+    #|0041..005A ; Latin
+    #|10300..1031F ; Old_Italic
+    #|0020 ; Common
+    #|AC00..D7A3 ; Hangul
+    #|4E00..9FFF ; Han
+    #|
+  let source = emit_script(input)
+  for
+    expected in [
+      "/// Script lookup data\n/// Generated from Scripts.txt\n", "let script_bmp_leaf : Bytes = [",
+      "/// Returns ordinal value (0-5) corresponding to Script enum\n", "pub fn lookup_script(c : Char) -> Int {",
+    ] {
+    guard source.contains(expected) else {
+      fail("Generated source is missing: \{expected}")
+    }
+  }
+  let api = emit_script_enum(input)
+  for
+    expected in [
+      // Dictionary order, not the length-first order of `String::compare`.
+      "#derive(Debug, Eq)\npub(all) enum Script {\n  Common // Common\n  Han // Han\n  Hangul // Hangul\n  Latin // Latin\n  OldItalic // Old_Italic\n  Unknown // Unknown\n}",
+      "#deprecated(\"Use `Debug::to_repr` instead\", skip_current_package=true)\n#doc(hidden)\npub extend Script with Debug::{to_repr}\n",
+      "      OldItalic => \"OldItalic\"\n", "/// Convert a Script ordinal, below 6, to the enum value.\n",
+      "fn ordinal_to_script(ordinal : Int) -> Script = \"%identity\"\n", "  ordinal_to_script(@script.lookup_script(c))\n",
+    ] {
+    guard api.contains(expected) else {
+      fail("Generated source is missing: \{expected}")
+    }
+  }
+}
+
+///|
 test "emit Line_Break table and enum" {
   let lines = StringBuilder()
   lines.write_string("# @missing: 0000..10FFFF; XX\n")
