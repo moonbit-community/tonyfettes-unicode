@@ -1,28 +1,23 @@
 ///|
 /// Run `step` with extra arguments, returning its exit status and its output
-/// (stdout only, or stdout and stderr merged for builds). `@shell` cannot
-/// merge the two streams at the descriptor level, so a build's captured
-/// streams are concatenated for the failure diagnostics below, and the
-/// capture limit is raised above its 8 MiB default because build logs are
-/// chatty.
+/// (stdout only, or stdout and stderr merged for builds). A build's two
+/// streams are merged at the descriptor level, so their order reaches the
+/// failure diagnostics below, and the output is decoded lossily so a stray
+/// byte cannot fail the run.
 async fn run_step(
   step : Step,
   extra~ : Array[String] = [],
   merge_stderr~ : Bool = false,
 ) -> (Int32, String) {
   let arguments = [..step.arguments, ..extra]
-  let output = @shell.Cmd(
+  let output = @process.run(
     step.program,
     arguments,
     cwd=step.cwd,
-    stderr=if merge_stderr { Capture } else { Inherit },
-  ).output(max_output_bytes=64 * 1024 * 1024)
-  let text = if merge_stderr {
-    "\{output.stdout()}\{output.stderr()}"
-  } else {
-    output.stdout()
-  }
-  (output.exit_code(), text)
+    stdout=Collect,
+    stderr=if merge_stderr { DuplicateStdout } else { Inherit },
+  )
+  (output.exit_code, @utf8.decode_lossy(output.stdout_binary()))
 }
 
 ///|

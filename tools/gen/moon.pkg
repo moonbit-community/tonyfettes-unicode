@@ -8,7 +8,7 @@ import {
   "moonbitlang/core/argparse",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/http",
-  "moonbitlang/core/async/shell",
+  "moonbitlang/core/async/process",
 }
 
 pkgtype(kind: "executable")

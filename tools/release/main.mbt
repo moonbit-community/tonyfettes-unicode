@@ -41,9 +41,17 @@ async fn run_checked(
   description : StringView,
 ) -> Unit {
   println("==> \{description}")
-  let status = @shell.Cmd(program.to_owned(), arguments, cwd=root.to_owned()).status()
-  guard status == 0 else {
-    raise ReleaseError("\{description} failed with exit status \{status}")
+  let result = @process.run(
+    program,
+    arguments,
+    cwd=root,
+    stdout=Inherit,
+    stderr=Inherit,
+  )
+  guard result.exit_code == 0 else {
+    raise ReleaseError(
+      "\{description} failed with exit status \{result.exit_code}",
+    )
   }
   println("    Completed successfully")
 }
@@ -61,16 +69,18 @@ async fn run_publish_dry_run(
   // allowed to install registry dependencies there.
   println("    $ moon -C \{release_module.directory} publish --dry-run")
   let output = wait_with_heartbeat(description, () => {
-    @shell.Cmd(
+    @process.run(
       "moon",
       ["-C", release_module.directory, "publish", "--dry-run"],
-      cwd=root.to_owned(),
-    ).output()
+      cwd=root,
+      stdout=Collect,
+      stderr=DuplicateStdout,
+    )
   })
-  let status = output.exit_code()
-  // `@shell` cannot merge the two streams at the descriptor level, so the
-  // captured streams are concatenated; `moon` reports failures on stderr.
-  let output_text = "\{output.stdout()}\{output.stderr()}"
+  let status = output.exit_code
+  // `moon` reports failures on stderr; `DuplicateStdout` merges it into the
+  // collected stdout, so one buffer holds both streams in their order.
+  let output_text = @utf8.decode_lossy(output.stdout_binary())
   println(output_text.trim_end())
   guard publish_dry_run_succeeded(status, output_text, package_name, version) else {
     raise ReleaseError("\{description} failed with exit status \{status}")
@@ -81,19 +91,20 @@ async fn run_publish_dry_run(
 ///|
 async fn ensure_clean_worktree(root : StringView) -> Unit {
   println("==> Checking that the Git worktree is clean")
-  let output = @shell.Cmd(
+  let output = @process.run(
     "git",
     ["status", "--porcelain=v1"],
-    cwd=root.to_owned(),
+    cwd=root,
     // Only the porcelain lines are inspected; git's own diagnostics belong on
     // the terminal, as they were before the migration.
     stderr=Inherit,
-  ).output()
-  let status = output.exit_code()
+    stdout=Collect,
+  )
+  let status = output.exit_code
   guard status == 0 else {
     raise ReleaseError("git status failed with exit status \{status}")
   }
-  let changes = output.stdout().trim()
+  let changes = @utf8.decode_lossy(output.stdout_binary()).trim()
   guard changes == "" else {
     raise ReleaseError(
       "The Git worktree must be clean before this operation:\n\{changes}",
@@ -228,8 +239,8 @@ async fn publish_release(root : StringView) -> Unit {
     )
     println("    $ moon -C \{release_module.directory} publish")
     // `@process` keeps its default graceful cancellation handler (SIGTERM,
-    // five seconds), unlike `@shell`, which kills its child immediately: an
-    // interrupted publish must be able to stop on its own mid-request.
+    // five seconds): an interrupted publish must be able to stop on its own
+    // mid-request.
     let result = @process.run(
       "moon",
       ["-C", release_module.directory, "publish"],
