@@ -98,12 +98,19 @@ pub fn Emitter::write_value_trie(
   guard supp_mid.ids.all(id => id < 0x100) else {
     fail("\{property} supplementary trie has too many mid blocks for one byte")
   }
-  guard supp_mid.blocks.all(id => id < 0x10000) else {
-    fail(
-      "\{property} supplementary trie has too many leaf blocks for two bytes",
-    )
-  }
+  // Wide indices occupy one UTF-16 code unit each. Shift past ASCII control
+  // characters to avoid long escape sequences in generated JavaScript.
   let supp_mid_byte = supp_mid.blocks.all(id => id < 0x100)
+  let bias = if supp_mid_byte { 0 } else { 0x20 }
+  let supp_mid_data = if supp_mid_byte {
+    supp_mid.blocks
+  } else {
+    supp_mid.blocks.map(id => id + bias)
+  }
+  // At most 0x30000 / 16 distinct leaf blocks, well below the surrogates.
+  guard supp_mid_data.all(unit => unit < 0xD800) else {
+    fail("\{property} supplementary leaf index exceeds the pre-surrogate range")
+  }
   let bmp_limit = hex_literal(ValueTrieBmpLimit)
   let trie_limit = hex_literal(ValueTrieLimit)
   let bmp_mask = (1 << ValueTrieBmpShift) - 1
@@ -147,11 +154,11 @@ pub fn Emitter::write_value_trie(
     }
     let mid_idx = (supp_mid.ids[top_idx] << mid_shift) |
       ((cp >> ValueTrieLeafShift) & mid_mask)
-    guard mid_idx >= 0 && mid_idx < supp_mid.blocks.length() else {
+    guard mid_idx >= 0 && mid_idx < supp_mid_data.length() else {
       fail("\{property} supp mid out of bounds at \{hex_literal(cp)}")
     }
-    let off = (supp_mid.blocks[mid_idx] << ValueTrieLeafShift) |
-      (cp & leaf_mask)
+    let leaf = supp_mid_data[mid_idx] - bias
+    let off = (leaf << ValueTrieLeafShift) | (cp & leaf_mask)
     let actual = if wide {
       guard off >> 1 >= 0 && off >> 1 < supp_leaf_packed.length() else {
         fail("\{property} wide supp leaf out of bounds at \{hex_literal(cp)}")
@@ -204,15 +211,17 @@ pub fn Emitter::write_value_trie(
     self.write_byte_array(
       "\{property} supplementary trie mid level: leaf block indices",
       "\{prefix}_supp_mid",
-      supp_mid.blocks,
+      supp_mid_data,
     )
   } else {
-    self.write_int_array(
-      "\{property} supplementary trie mid level: leaf block indices",
-      "\{prefix}_supp_mid",
-      supp_mid.blocks,
-      hex=false,
+    self.write_line("///|")
+    self.write_line(
+      "/// \{property} supplementary trie mid level: leaf block indices encoded as UTF-16 code units with bias \{bias}",
     )
+    self.write_line(
+      "let \{prefix}_supp_mid : String = \{string_literal(supp_mid_data)}",
+    )
+    self.write_line("")
   }
   if wide {
     self.write_int_array(
@@ -237,7 +246,7 @@ pub fn Emitter::write_value_trie(
   let supp_mid_load = if supp_mid_byte {
     "\{prefix}_supp_mid.unsafe_get(mid).to_int()"
   } else {
-    "\{prefix}_supp_mid.unsafe_get(mid)"
+    "\{prefix}_supp_mid.unsafe_get(mid).to_int() - \{bias}"
   }
   let supp_leaf_expr = if wide {
     (
