@@ -1,0 +1,1034 @@
+{
+  "schema": 1,
+  "about": {
+    "head": "a604ab44aae8d93cd00c22e5bf03655bb8050c34",
+    "dirty": false,
+    "base": "6350afad72c5a8829293067beb7e294ecffbfbad",
+    "toolchain": "moon 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moon\nmoonc v1.0.0-rc2+ca74ebe6d (2026-12-04) ~/.moon/bin/moonc\nmoonrun 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moonrun",
+    "gzip": "gzip 1.14\nCopyright (C) 2025 Free Software Foundation, Inc.\nCopyright (C) 1993 Jean-loup Gailly.\nThis is free software.  You may redistribute copies of it under the terms of\nthe GNU General Public License <https://www.gnu.org/licenses/gpl.html>.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Jean-loup Gailly.",
+    "profile": "release",
+    "probe_version": 1
+  },
+  "cases": {
+    "wasm-gc": {
+      "baseline/char": {
+        "head": {
+          "raw": 169,
+          "gzip": 168,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 169,
+          "gzip": 168,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/char"
+      },
+      "baseline/predicate": {
+        "head": {
+          "raw": 267,
+          "gzip": 243,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 267,
+          "gzip": 243,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/predicate"
+      },
+      "baseline/text": {
+        "head": {
+          "raw": 171,
+          "gzip": 167,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 171,
+          "gzip": 167,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/text"
+      },
+      "ucd/is_punctuation": {
+        "head": {
+          "raw": 3158,
+          "gzip": 980,
+          "above_baseline": 2989
+        },
+        "base": {
+          "raw": 3158,
+          "gzip": 980,
+          "above_baseline": 2989
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/general_category": {
+        "head": {
+          "raw": 27893,
+          "gzip": 5385,
+          "above_baseline": 27724
+        },
+        "base": {
+          "raw": 27893,
+          "gzip": 5385,
+          "above_baseline": 27724
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/script": {
+        "head": {
+          "raw": 27442,
+          "gzip": 4235,
+          "above_baseline": 27273
+        },
+        "base": {
+          "raw": 27442,
+          "gzip": 4235,
+          "above_baseline": 27273
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/is_alphabetic": {
+        "head": {
+          "raw": 4765,
+          "gzip": 1911,
+          "above_baseline": 4596
+        },
+        "base": {
+          "raw": 4765,
+          "gzip": 1911,
+          "above_baseline": 4596
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/uppercase": {
+        "head": {
+          "raw": 15042,
+          "gzip": 5430,
+          "above_baseline": 14871
+        },
+        "base": {
+          "raw": 15042,
+          "gzip": 5430,
+          "above_baseline": 14871
+        },
+        "baseline": "baseline/text"
+      },
+      "ucd/lowercase": {
+        "head": {
+          "raw": 18122,
+          "gzip": 6062,
+          "above_baseline": 17951
+        },
+        "base": {
+          "raw": 18122,
+          "gzip": 6062,
+          "above_baseline": 17951
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfc": {
+        "head": {
+          "raw": 214614,
+          "gzip": 61701,
+          "above_baseline": 214443
+        },
+        "base": {
+          "raw": 214614,
+          "gzip": 61701,
+          "above_baseline": 214443
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfd": {
+        "head": {
+          "raw": 214614,
+          "gzip": 61698,
+          "above_baseline": 214443
+        },
+        "base": {
+          "raw": 214614,
+          "gzip": 61698,
+          "above_baseline": 214443
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfkc": {
+        "head": {
+          "raw": 214615,
+          "gzip": 61700,
+          "above_baseline": 214444
+        },
+        "base": {
+          "raw": 214615,
+          "gzip": 61700,
+          "above_baseline": 214444
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfkd": {
+        "head": {
+          "raw": 214615,
+          "gzip": 61697,
+          "above_baseline": 214444
+        },
+        "base": {
+          "raw": 214615,
+          "gzip": 61697,
+          "above_baseline": 214444
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/case_fold": {
+        "head": {
+          "raw": 21140,
+          "gzip": 6123,
+          "above_baseline": 20969
+        },
+        "base": {
+          "raw": 21140,
+          "gzip": 6123,
+          "above_baseline": 20969
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/canonical_case_fold": {
+        "head": {
+          "raw": 232362,
+          "gzip": 66744,
+          "above_baseline": 232191
+        },
+        "base": {
+          "raw": 232362,
+          "gzip": 66744,
+          "above_baseline": 232191
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/nfkc_casefold": {
+        "head": {
+          "raw": 310930,
+          "gzip": 94431,
+          "above_baseline": 310759
+        },
+        "base": {
+          "raw": 310930,
+          "gzip": 94431,
+          "above_baseline": 310759
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/graphemes": {
+        "head": {
+          "raw": 15643,
+          "gzip": 3238,
+          "above_baseline": 15472
+        },
+        "base": {
+          "raw": 15643,
+          "gzip": 3238,
+          "above_baseline": 15472
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/words": {
+        "head": {
+          "raw": 28271,
+          "gzip": 5590,
+          "above_baseline": 28100
+        },
+        "base": {
+          "raw": 28271,
+          "gzip": 5590,
+          "above_baseline": 28100
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/sentences": {
+        "head": {
+          "raw": 21537,
+          "gzip": 4744,
+          "above_baseline": 21366
+        },
+        "base": {
+          "raw": 21537,
+          "gzip": 4744,
+          "above_baseline": 21366
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/line_breaks": {
+        "head": {
+          "raw": 24366,
+          "gzip": 5510,
+          "above_baseline": 24195
+        },
+        "base": {
+          "raw": 24366,
+          "gzip": 5510,
+          "above_baseline": 24195
+        },
+        "baseline": "baseline/text"
+      },
+      "bidi/requires_bidi": {
+        "head": {
+          "raw": 16580,
+          "gzip": 2875,
+          "above_baseline": 16313
+        },
+        "base": {
+          "raw": 16580,
+          "gzip": 2875,
+          "above_baseline": 16313
+        },
+        "baseline": "baseline/predicate"
+      },
+      "bidi/process": {
+        "head": {
+          "raw": 41289,
+          "gzip": 12864,
+          "above_baseline": 41118
+        },
+        "base": {
+          "raw": 41289,
+          "gzip": 12864,
+          "above_baseline": 41118
+        },
+        "baseline": "baseline/text"
+      },
+      "punycode/encode": {
+        "head": {
+          "raw": 5092,
+          "gzip": 2666,
+          "above_baseline": 4921
+        },
+        "base": {
+          "raw": 5092,
+          "gzip": 2666,
+          "above_baseline": 4921
+        },
+        "baseline": "baseline/text"
+      },
+      "punycode/decode": {
+        "head": {
+          "raw": 5335,
+          "gzip": 2662,
+          "above_baseline": 5164
+        },
+        "base": {
+          "raw": 5335,
+          "gzip": 2662,
+          "above_baseline": 5164
+        },
+        "baseline": "baseline/text"
+      },
+      "idna/to_ascii": {
+        "head": {
+          "raw": 347236,
+          "gzip": 97735,
+          "above_baseline": 347065
+        },
+        "base": {
+          "raw": 347236,
+          "gzip": 97735,
+          "above_baseline": 347065
+        },
+        "baseline": "baseline/text"
+      },
+      "idna/to_unicode": {
+        "head": {
+          "raw": 344876,
+          "gzip": 96920,
+          "above_baseline": 344705
+        },
+        "base": {
+          "raw": 344876,
+          "gzip": 96920,
+          "above_baseline": 344705
+        },
+        "baseline": "baseline/text"
+      }
+    },
+    "wasm": {
+      "baseline/char": {
+        "head": {
+          "raw": 209,
+          "gzip": 192,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 209,
+          "gzip": 192,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/char"
+      },
+      "baseline/predicate": {
+        "head": {
+          "raw": 441,
+          "gzip": 325,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 441,
+          "gzip": 325,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/predicate"
+      },
+      "baseline/text": {
+        "head": {
+          "raw": 250,
+          "gzip": 231,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 250,
+          "gzip": 231,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/text"
+      },
+      "ucd/is_punctuation": {
+        "head": {
+          "raw": 3216,
+          "gzip": 960,
+          "above_baseline": 3007
+        },
+        "base": {
+          "raw": 3216,
+          "gzip": 960,
+          "above_baseline": 3007
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/general_category": {
+        "head": {
+          "raw": 28033,
+          "gzip": 5451,
+          "above_baseline": 27824
+        },
+        "base": {
+          "raw": 28033,
+          "gzip": 5451,
+          "above_baseline": 27824
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/script": {
+        "head": {
+          "raw": 27580,
+          "gzip": 4287,
+          "above_baseline": 27371
+        },
+        "base": {
+          "raw": 27580,
+          "gzip": 4287,
+          "above_baseline": 27371
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/is_alphabetic": {
+        "head": {
+          "raw": 4823,
+          "gzip": 1905,
+          "above_baseline": 4614
+        },
+        "base": {
+          "raw": 4823,
+          "gzip": 1905,
+          "above_baseline": 4614
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/uppercase": {
+        "head": {
+          "raw": 21601,
+          "gzip": 8862,
+          "above_baseline": 21351
+        },
+        "base": {
+          "raw": 21601,
+          "gzip": 8862,
+          "above_baseline": 21351
+        },
+        "baseline": "baseline/text"
+      },
+      "ucd/lowercase": {
+        "head": {
+          "raw": 25523,
+          "gzip": 9904,
+          "above_baseline": 25273
+        },
+        "base": {
+          "raw": 25523,
+          "gzip": 9904,
+          "above_baseline": 25273
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfc": {
+        "head": {
+          "raw": 221445,
+          "gzip": 67850,
+          "above_baseline": 221195
+        },
+        "base": {
+          "raw": 221445,
+          "gzip": 67850,
+          "above_baseline": 221195
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfd": {
+        "head": {
+          "raw": 221445,
+          "gzip": 67851,
+          "above_baseline": 221195
+        },
+        "base": {
+          "raw": 221445,
+          "gzip": 67851,
+          "above_baseline": 221195
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfkc": {
+        "head": {
+          "raw": 221446,
+          "gzip": 67851,
+          "above_baseline": 221196
+        },
+        "base": {
+          "raw": 221446,
+          "gzip": 67851,
+          "above_baseline": 221196
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfkd": {
+        "head": {
+          "raw": 221446,
+          "gzip": 67850,
+          "above_baseline": 221196
+        },
+        "base": {
+          "raw": 221446,
+          "gzip": 67850,
+          "above_baseline": 221196
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/case_fold": {
+        "head": {
+          "raw": 27199,
+          "gzip": 9711,
+          "above_baseline": 26949
+        },
+        "base": {
+          "raw": 27199,
+          "gzip": 9711,
+          "above_baseline": 26949
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/canonical_case_fold": {
+        "head": {
+          "raw": 243669,
+          "gzip": 75811,
+          "above_baseline": 243419
+        },
+        "base": {
+          "raw": 243669,
+          "gzip": 75811,
+          "above_baseline": 243419
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/nfkc_casefold": {
+        "head": {
+          "raw": 289765,
+          "gzip": 91798,
+          "above_baseline": 289515
+        },
+        "base": {
+          "raw": 289765,
+          "gzip": 91798,
+          "above_baseline": 289515
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/graphemes": {
+        "head": {
+          "raw": 18351,
+          "gzip": 4672,
+          "above_baseline": 18101
+        },
+        "base": {
+          "raw": 18351,
+          "gzip": 4672,
+          "above_baseline": 18101
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/words": {
+        "head": {
+          "raw": 31503,
+          "gzip": 7357,
+          "above_baseline": 31253
+        },
+        "base": {
+          "raw": 31503,
+          "gzip": 7357,
+          "above_baseline": 31253
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/sentences": {
+        "head": {
+          "raw": 24487,
+          "gzip": 6308,
+          "above_baseline": 24237
+        },
+        "base": {
+          "raw": 24487,
+          "gzip": 6308,
+          "above_baseline": 24237
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/line_breaks": {
+        "head": {
+          "raw": 27429,
+          "gzip": 7218,
+          "above_baseline": 27179
+        },
+        "base": {
+          "raw": 27429,
+          "gzip": 7218,
+          "above_baseline": 27179
+        },
+        "baseline": "baseline/text"
+      },
+      "bidi/requires_bidi": {
+        "head": {
+          "raw": 17295,
+          "gzip": 3297,
+          "above_baseline": 16854
+        },
+        "base": {
+          "raw": 17295,
+          "gzip": 3297,
+          "above_baseline": 16854
+        },
+        "baseline": "baseline/predicate"
+      },
+      "bidi/process": {
+        "head": {
+          "raw": 49803,
+          "gzip": 17779,
+          "above_baseline": 49553
+        },
+        "base": {
+          "raw": 49803,
+          "gzip": 17779,
+          "above_baseline": 49553
+        },
+        "baseline": "baseline/text"
+      },
+      "punycode/encode": {
+        "head": {
+          "raw": 9245,
+          "gzip": 4881,
+          "above_baseline": 8995
+        },
+        "base": {
+          "raw": 9245,
+          "gzip": 4881,
+          "above_baseline": 8995
+        },
+        "baseline": "baseline/text"
+      },
+      "punycode/decode": {
+        "head": {
+          "raw": 9521,
+          "gzip": 4917,
+          "above_baseline": 9271
+        },
+        "base": {
+          "raw": 9521,
+          "gzip": 4917,
+          "above_baseline": 9271
+        },
+        "baseline": "baseline/text"
+      },
+      "idna/to_ascii": {
+        "head": {
+          "raw": 358951,
+          "gzip": 106845,
+          "above_baseline": 358701
+        },
+        "base": {
+          "raw": 358951,
+          "gzip": 106845,
+          "above_baseline": 358701
+        },
+        "baseline": "baseline/text"
+      },
+      "idna/to_unicode": {
+        "head": {
+          "raw": 355427,
+          "gzip": 105406,
+          "above_baseline": 355177
+        },
+        "base": {
+          "raw": 355427,
+          "gzip": 105406,
+          "above_baseline": 355177
+        },
+        "baseline": "baseline/text"
+      }
+    },
+    "js": {
+      "baseline/char": {
+        "head": {
+          "raw": 113,
+          "gzip": 102,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 113,
+          "gzip": 102,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/char"
+      },
+      "baseline/predicate": {
+        "head": {
+          "raw": 123,
+          "gzip": 107,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 123,
+          "gzip": 107,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/predicate"
+      },
+      "baseline/text": {
+        "head": {
+          "raw": 106,
+          "gzip": 95,
+          "above_baseline": 0
+        },
+        "base": {
+          "raw": 106,
+          "gzip": 95,
+          "above_baseline": 0
+        },
+        "baseline": "baseline/text"
+      },
+      "ucd/is_punctuation": {
+        "head": {
+          "raw": 7802,
+          "gzip": 1173,
+          "above_baseline": 7689
+        },
+        "base": {
+          "raw": 7802,
+          "gzip": 1173,
+          "above_baseline": 7689
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/general_category": {
+        "head": {
+          "raw": 61824,
+          "gzip": 6538,
+          "above_baseline": 61711
+        },
+        "base": {
+          "raw": 61824,
+          "gzip": 6538,
+          "above_baseline": 61711
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/script": {
+        "head": {
+          "raw": 75714,
+          "gzip": 5530,
+          "above_baseline": 75601
+        },
+        "base": {
+          "raw": 75714,
+          "gzip": 5530,
+          "above_baseline": 75601
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/is_alphabetic": {
+        "head": {
+          "raw": 15424,
+          "gzip": 2389,
+          "above_baseline": 15311
+        },
+        "base": {
+          "raw": 15424,
+          "gzip": 2389,
+          "above_baseline": 15311
+        },
+        "baseline": "baseline/char"
+      },
+      "ucd/uppercase": {
+        "head": {
+          "raw": 27414,
+          "gzip": 4021,
+          "above_baseline": 27308
+        },
+        "base": {
+          "raw": 27414,
+          "gzip": 4021,
+          "above_baseline": 27308
+        },
+        "baseline": "baseline/text"
+      },
+      "ucd/lowercase": {
+        "head": {
+          "raw": 43003,
+          "gzip": 5663,
+          "above_baseline": 42897
+        },
+        "base": {
+          "raw": 43003,
+          "gzip": 5663,
+          "above_baseline": 42897
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfc": {
+        "head": {
+          "raw": 410003,
+          "gzip": 85600,
+          "above_baseline": 409897
+        },
+        "base": {
+          "raw": 410003,
+          "gzip": 85600,
+          "above_baseline": 409897
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfd": {
+        "head": {
+          "raw": 410005,
+          "gzip": 85595,
+          "above_baseline": 409899
+        },
+        "base": {
+          "raw": 410005,
+          "gzip": 85595,
+          "above_baseline": 409899
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfkc": {
+        "head": {
+          "raw": 410007,
+          "gzip": 85600,
+          "above_baseline": 409901
+        },
+        "base": {
+          "raw": 410007,
+          "gzip": 85600,
+          "above_baseline": 409901
+        },
+        "baseline": "baseline/text"
+      },
+      "normalization/nfkd": {
+        "head": {
+          "raw": 410008,
+          "gzip": 85597,
+          "above_baseline": 409902
+        },
+        "base": {
+          "raw": 410008,
+          "gzip": 85597,
+          "above_baseline": 409902
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/case_fold": {
+        "head": {
+          "raw": 43083,
+          "gzip": 5368,
+          "above_baseline": 42977
+        },
+        "base": {
+          "raw": 43083,
+          "gzip": 5368,
+          "above_baseline": 42977
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/canonical_case_fold": {
+        "head": {
+          "raw": 457324,
+          "gzip": 90519,
+          "above_baseline": 457218
+        },
+        "base": {
+          "raw": 457324,
+          "gzip": 90519,
+          "above_baseline": 457218
+        },
+        "baseline": "baseline/text"
+      },
+      "casefold/nfkc_casefold": {
+        "head": {
+          "raw": 540643,
+          "gzip": 124181,
+          "above_baseline": 540537
+        },
+        "base": {
+          "raw": 540643,
+          "gzip": 124181,
+          "above_baseline": 540537
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/graphemes": {
+        "head": {
+          "raw": 41664,
+          "gzip": 4247,
+          "above_baseline": 41558
+        },
+        "base": {
+          "raw": 41664,
+          "gzip": 4247,
+          "above_baseline": 41558
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/words": {
+        "head": {
+          "raw": 78077,
+          "gzip": 7426,
+          "above_baseline": 77971
+        },
+        "base": {
+          "raw": 78077,
+          "gzip": 7426,
+          "above_baseline": 77971
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/sentences": {
+        "head": {
+          "raw": 60565,
+          "gzip": 6220,
+          "above_baseline": 60459
+        },
+        "base": {
+          "raw": 60565,
+          "gzip": 6220,
+          "above_baseline": 60459
+        },
+        "baseline": "baseline/text"
+      },
+      "segmentation/line_breaks": {
+        "head": {
+          "raw": 71976,
+          "gzip": 7605,
+          "above_baseline": 71870
+        },
+        "base": {
+          "raw": 71976,
+          "gzip": 7605,
+          "above_baseline": 71870
+        },
+        "baseline": "baseline/text"
+      },
+      "bidi/requires_bidi": {
+        "head": {
+          "raw": 39765,
+          "gzip": 3851,
+          "above_baseline": 39642
+        },
+        "base": {
+          "raw": 39765,
+          "gzip": 3851,
+          "above_baseline": 39642
+        },
+        "baseline": "baseline/predicate"
+      },
+      "bidi/process": {
+        "head": {
+          "raw": 161255,
+          "gzip": 19170,
+          "above_baseline": 161149
+        },
+        "base": {
+          "raw": 161255,
+          "gzip": 19170,
+          "above_baseline": 161149
+        },
+        "baseline": "baseline/text"
+      },
+      "punycode/encode": {
+        "head": {
+          "raw": 9884,
+          "gzip": 2040,
+          "above_baseline": 9778
+        },
+        "base": {
+          "raw": 9884,
+          "gzip": 2040,
+          "above_baseline": 9778
+        },
+        "baseline": "baseline/text"
+      },
+      "punycode/decode": {
+        "head": {
+          "raw": 14352,
+          "gzip": 2965,
+          "above_baseline": 14246
+        },
+        "base": {
+          "raw": 14352,
+          "gzip": 2965,
+          "above_baseline": 14246
+        },
+        "baseline": "baseline/text"
+      },
+      "idna/to_ascii": {
+        "head": {
+          "raw": 719874,
+          "gzip": 141111,
+          "above_baseline": 719768
+        },
+        "base": {
+          "raw": 719874,
+          "gzip": 141111,
+          "above_baseline": 719768
+        },
+        "baseline": "baseline/text"
+      },
+      "idna/to_unicode": {
+        "head": {
+          "raw": 704036,
+          "gzip": 139430,
+          "above_baseline": 703930
+        },
+        "base": {
+          "raw": 704036,
+          "gzip": 139430,
+          "above_baseline": 703930
+        },
+        "baseline": "baseline/text"
+      }
+    }
+  }
+}
