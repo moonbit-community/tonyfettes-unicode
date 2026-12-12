@@ -438,6 +438,13 @@ ICU4X and the usual Rust, Go, Node and Python libraries on the same inputs.
 See [bench/xlang](bench/xlang/README.md) for the harnesses and how to read the
 report.
 
+### Linked code size
+
+Run `moon run --target native bench/size` to measure raw and gzip bytes for
+individual APIs on Wasm-GC, Wasm and JS. Append `-- --base HEAD` to compare
+local changes with the current commit. See [bench/size](bench/size/README.md)
+for groups, baselines and report formats.
+
 ### Releasing
 
 The native release tool keeps the eight published module versions aligned,
