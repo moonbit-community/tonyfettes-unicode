@@ -1,9 +1,9 @@
 name: benchmark
 
-# On every push to main, time the MoonBit harnesses at the pushed commit and
+# On every push to main, measure time and linked size at the pushed commit and
 # at its first parent on the same runner, record the comparison on the
 # `bench-data` branch and publish the dashboard (bench/xlang/site) to GitHub
-# Pages. Pushes that only touch files that cannot change the library's speed
+# Pages. Pushes that only touch files that cannot change the library's speed or size
 # (documentation, tests, tools) start no run. Pushes that only touch the page
 # itself, the snapshot included, republish it without comparing. Run by hand,
 # it only republishes the dashboard unless asked to compare as well.
@@ -72,7 +72,7 @@ jobs:
         if: steps.changes.outputs.compare == 'true'
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
-          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
       - uses: actions/setup-node@v4
         if: steps.changes.outputs.compare == 'true'
@@ -89,9 +89,18 @@ jobs:
         if: steps.changes.outputs.compare == 'true'
         run: moon run --target native bench/xlang -- --base HEAD^ --rounds 2
 
+      - name: compare linked code size
+        if: steps.changes.outputs.compare == 'true'
+        run: moon run --target native bench/size -- --base HEAD^
+
       - name: summary
         if: steps.changes.outputs.compare == 'true'
-        run: cat _build/xlang/compare.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          {
+            cat _build/xlang/compare.md
+            echo
+            cat _build/size/compare.md
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: check out the history
         run: |
@@ -114,10 +123,17 @@ jobs:
             '[.[] | select(.about.head.commit != $run[0].about.head.commit)] + [$run[0] | del(.cases)]' \
             data/history.json > data/history.json.new
           mv data/history.json.new data/history.json
+          mkdir -p data/size/runs
+          cp _build/size/compare.json "data/size/runs/$GITHUB_SHA.json"
+          [ -f data/size/history.json ] || echo '[]' > data/size/history.json
+          jq -c --arg sha "$GITHUB_SHA" --slurpfile size _build/size/compare.json \
+            --slurpfile timing _build/xlang/compare.json -f bench/size/history.jq \
+            data/size/history.json > data/size/history.json.new
+          mv data/size/history.json.new data/size/history.json
           cd data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.json runs
+          git add history.json runs size
           git commit -m "bench: compare ${GITHUB_SHA::7} with its first parent"
           git push origin "HEAD:$DATA_BRANCH"
 
@@ -126,6 +142,7 @@ jobs:
           cp -R bench/xlang/site _site
           cp data/history.json _site/history.json
           if [ -d data/runs ]; then cp -R data/runs _site/runs; fi
+          if [ -d data/size ]; then cp -R data/size _site/size; fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
