@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoonBit Unicode code size</title>
+<meta name="description" content="Track the linked size of MoonBit Unicode APIs across Wasm-GC, Wasm and JS releases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <nav aria-label="Benchmarks"><a href="./">Performance</a><a href="size.html" aria-current="page">Code size</a></nav>
+    <h1>MoonBit Unicode code size</h1>
+    <p class="lead prose">Each release build exports one Unicode operation. Explore the linked bytes it ships, including lookup tables and runtime support.</p>
+  </header>
+  <p class="empty" id="status" role="status">Loading size history…</p>
+  <main hidden>
+    <section>
+      <div class="controls">
+        <div class="ctl"><span class="eyebrow">Backend</span><div class="chips" id="backend" role="group" aria-label="Backend"></div></div>
+        <div class="ctl"><span class="eyebrow">Size</span><div class="chips" id="metric" role="group" aria-label="Size"></div></div>
+        <div class="ctl"><label class="eyebrow" for="api">API history</label><select id="api"></select></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 id="value"></h2><span class="mono" id="change"></span></div>
+        <div id="plot"></div>
+        <p class="meta" id="point" aria-live="polite"></p>
+      </div>
+    </section>
+    <section>
+      <h2>Compare builds</h2>
+      <div class="controls">
+        <div class="ctl"><label class="eyebrow" for="head">Build</label><select id="head"></select></div>
+        <div class="ctl"><label class="eyebrow" for="base">Compare with</label><select id="base"></select></div>
+        <label><input type="checkbox" id="changed"> Changes only</label>
+      </div>
+      <p class="muted" id="build"></p>
+      <p class="answer" id="warning" hidden></p>
+      <div class="table-scroll"><table id="sizes"></table></div>
+      <p class="muted">Select an API to plot its history. Green means fewer bytes and red means more. Each API links separately, so adding rows would count shared code more than once.</p>
+    </section>
+    <section>
+      <h2>Changes on main</h2>
+      <p class="muted" id="history-label"></p>
+      <div class="table-scroll"><table class="history" id="changes"></table></div>
+    </section>
+  </main>
+  <footer>Reproduce locally with <code>moon run --target native bench/size -- --base HEAD^</code>. Raw counts the whole file. gzip uses <code>gzip -9 -n -c</code>. Each build uses the same compiler and probes as its first parent in that run.</footer>
+</div>
+<script src="shared.js"></script>
+<script src="size.js"></script>
+</body>
+</html>

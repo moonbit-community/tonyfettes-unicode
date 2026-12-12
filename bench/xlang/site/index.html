@@ -12,7 +12,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">moonbit-community/unicode · performance</div>
+    <nav aria-label="Benchmarks"><a href="./" aria-current="page">Performance</a><a href="size.html">Code size</a></nav>
     <h1>MoonBit Unicode performance</h1>
     <p class="lead prose">How fast the MoonBit Unicode library normalizes, segments, resolves bidi, converts domain names and maps case: on every merge to main, and against ICU4X, ICU4C and, on the JS backend, JavaScript's own built-ins. Lower times are better.</p>
   </header>
@@ -98,6 +98,7 @@
 
   <footer>Source: <code>bench/xlang</code>. Run <code>moon run --target native bench/xlang</code> for the snapshot, <code>moon run --target native bench/xlang -- --base HEAD^</code> for the changes of one commit. See <code>bench/xlang/README.md</code>.</footer>
 </div>
+<script src="shared.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>

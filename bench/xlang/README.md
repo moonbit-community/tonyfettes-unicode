@@ -133,7 +133,11 @@ change to the library. Only the MoonBit harnesses take part. The report,
 
 ## Dashboard
 
-`site/` is a static page that shows both kinds of run. The `benchmark`
+The Performance tab in `site/` shows the cross-language snapshot and the
+timing history. The [Code size tab](../size/README.md#dashboard) tracks
+linked bytes separately, using the same publication workflow.
+
+The `benchmark`
 workflow (`.github/workflows/bench.yml`) runs `--base HEAD^` on every push to
 main, appends the result to `history.json` on the `bench-data` branch, keeps
 the full comparison in `runs/<commit>.json` there, and publishes `site/` with
