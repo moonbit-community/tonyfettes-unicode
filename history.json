@@ -5206,5 +5206,211 @@
       "moonbit-wasm": 1.006,
       "moonbit-js": 1.0067
     }
+  },
+  {
+    "about": {
+      "date": "2026-12-25T00:27:46Z",
+      "rounds": 2,
+      "machine": "Intel(R) Xeon(R) 6973P-C, Linux x86_64",
+      "versions": {
+        "moon": "moon 0.1.20261218 (6ec65ea 2026-12-18)",
+        "Node": "v24.24.0 (ICU 78.3)"
+      },
+      "base": {
+        "commit": "a604ab44aae8d93cd00c22e5bf03655bb8050c34",
+        "subject": "feat(bench): track linked code size in CI and publish the size dashboard (#116)",
+        "date": "2026-12-12T18:00:52+08:00",
+        "dirty": true
+      },
+      "head": {
+        "commit": "b84f5cf8d0f0ca37cfef4475afd861758c9dfd1d",
+        "subject": "refactor: simplify s.code_unit_at(i) to s[i] (#118)",
+        "title": "* refactor: simplify s.code_unit_at(i) to s[i]",
+        "date": "2026-12-25T08:22:49+08:00",
+        "dirty": false
+      }
+    },
+    "operations": {
+      "norm/nfc": {
+        "moonbit-native": 1.0144,
+        "moonbit-wasm-gc": 0.9939,
+        "moonbit-wasm": 0.99962,
+        "moonbit-js": 0.99802
+      },
+      "norm/nfd": {
+        "moonbit-native": 1.0182,
+        "moonbit-wasm-gc": 0.98857,
+        "moonbit-wasm": 0.99757,
+        "moonbit-js": 1.0083
+      },
+      "norm/nfkc": {
+        "moonbit-native": 1.0098,
+        "moonbit-wasm-gc": 0.99711,
+        "moonbit-wasm": 0.99873,
+        "moonbit-js": 0.99473
+      },
+      "norm/nfkd": {
+        "moonbit-native": 1.006,
+        "moonbit-wasm-gc": 1.0016,
+        "moonbit-wasm": 1.0082,
+        "moonbit-js": 1.0218
+      },
+      "norm/nfd>nfc": {
+        "moonbit-native": 1.0075,
+        "moonbit-wasm-gc": 1.0105,
+        "moonbit-wasm": 0.99565,
+        "moonbit-js": 0.99499
+      },
+      "norm/is_nfc": {
+        "moonbit-native": 1.0124,
+        "moonbit-wasm-gc": 1.035,
+        "moonbit-wasm": 1.0125,
+        "moonbit-js": 1.0043
+      },
+      "seg/graphemes": {
+        "moonbit-native": 1.0174,
+        "moonbit-wasm-gc": 1.0127,
+        "moonbit-wasm": 0.99837,
+        "moonbit-js": 1.0162
+      },
+      "seg/word_segments": {
+        "moonbit-native": 1.0123,
+        "moonbit-wasm-gc": 1.0204,
+        "moonbit-wasm": 1.0036,
+        "moonbit-js": 0.99169
+      },
+      "seg/words": {
+        "moonbit-native": 1.0113,
+        "moonbit-wasm-gc": 0.98714,
+        "moonbit-wasm": 1.0096,
+        "moonbit-js": 1.015
+      },
+      "seg/sentences": {
+        "moonbit-native": 1.0134,
+        "moonbit-wasm-gc": 0.99316,
+        "moonbit-wasm": 1.0035,
+        "moonbit-js": 1.023
+      },
+      "seg/line_breaks": {
+        "moonbit-native": 0.99981,
+        "moonbit-wasm-gc": 1.001,
+        "moonbit-wasm": 0.99937,
+        "moonbit-js": 1.0123
+      },
+      "bidi/process": {
+        "moonbit-native": 0.9938,
+        "moonbit-wasm-gc": 0.98436,
+        "moonbit-wasm": 0.98992,
+        "moonbit-js": 1.0172
+      },
+      "bidi/reorder": {
+        "moonbit-native": 0.96626,
+        "moonbit-wasm-gc": 0.97381,
+        "moonbit-wasm": 0.98965,
+        "moonbit-js": 1.0281
+      },
+      "bidi/requires_bidi": {
+        "moonbit-native": 0.99598,
+        "moonbit-wasm-gc": 0.96908,
+        "moonbit-wasm": 1.002,
+        "moonbit-js": 1.0216
+      },
+      "idna/to_ascii": {
+        "moonbit-native": 1.0057,
+        "moonbit-wasm-gc": 1.0074,
+        "moonbit-wasm": 1.0065,
+        "moonbit-js": 1.0175
+      },
+      "idna/to_ascii_2008": {
+        "moonbit-native": 1.0169,
+        "moonbit-wasm-gc": 1.0115,
+        "moonbit-wasm": 1.0097,
+        "moonbit-js": 0.99565
+      },
+      "idna/to_unicode": {
+        "moonbit-native": 0.98019,
+        "moonbit-wasm-gc": 0.99056,
+        "moonbit-wasm": 0.98479,
+        "moonbit-js": 0.97771
+      },
+      "puny/encode": {
+        "moonbit-native": 0.9748,
+        "moonbit-wasm-gc": 0.97757,
+        "moonbit-wasm": 1.0105,
+        "moonbit-js": 1.0007
+      },
+      "puny/decode": {
+        "moonbit-native": 0.97563,
+        "moonbit-wasm-gc": 1.0015,
+        "moonbit-wasm": 0.97852,
+        "moonbit-js": 1.0232
+      },
+      "case/simple_upper": {
+        "moonbit-native": 0.99686,
+        "moonbit-wasm-gc": 1.0106,
+        "moonbit-wasm": 1.0144,
+        "moonbit-js": 0.99798
+      },
+      "case/full_upper": {
+        "moonbit-native": 0.99271,
+        "moonbit-wasm-gc": 1.0096,
+        "moonbit-wasm": 1.0078,
+        "moonbit-js": 1.0032
+      },
+      "case/full_lower": {
+        "moonbit-native": 0.98351,
+        "moonbit-wasm-gc": 1.0047,
+        "moonbit-wasm": 0.99583,
+        "moonbit-js": 0.98288
+      },
+      "case/fold": {
+        "moonbit-native": 0.98795,
+        "moonbit-wasm-gc": 1.0055,
+        "moonbit-wasm": 1.0069,
+        "moonbit-js": 0.98582
+      },
+      "case/canonical_fold": {
+        "moonbit-native": 0.98828,
+        "moonbit-wasm-gc": 1.0237,
+        "moonbit-wasm": 0.99345,
+        "moonbit-js": 0.98669
+      },
+      "case/nfkc_casefold": {
+        "moonbit-native": 1.0033,
+        "moonbit-wasm-gc": 1.0244,
+        "moonbit-wasm": 0.98548,
+        "moonbit-js": 0.99411
+      },
+      "case/caseless_match": {
+        "moonbit-native": 1.0014,
+        "moonbit-wasm-gc": 1.0159,
+        "moonbit-wasm": 0.98209,
+        "moonbit-js": 0.98969
+      },
+      "prop/general_category_Ll": {
+        "moonbit-native": 1.0066,
+        "moonbit-wasm-gc": 1.0194,
+        "moonbit-wasm": 1.006,
+        "moonbit-js": 0.97536
+      },
+      "prop/alphabetic": {
+        "moonbit-native": 0.9948,
+        "moonbit-wasm-gc": 1.0226,
+        "moonbit-wasm": 0.99919,
+        "moonbit-js": 0.98219
+      },
+      "prop/line_break_AL": {
+        "moonbit-native": 0.98816,
+        "moonbit-wasm-gc": 1.0077,
+        "moonbit-wasm": 1.0052,
+        "moonbit-js": 0.99293
+      }
+    },
+    "spread": {
+      "moonbit-native": 1.0211,
+      "moonbit-wasm-gc": 1.0237,
+      "moonbit-wasm": 1.0247,
+      "moonbit-js": 1.0248
+    }
   }
 ]
